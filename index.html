@@ -1,383 +1,1178 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="it">
 
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
   <title>CWL Registration</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
     :root {
-      --bg: #0d1117;
-      --surface: #161b22;
-      --surface2: #21262d;
-      --border: rgba(255, 255, 255, 0.08);
-      --text: #e6edf3;
-      --muted: #8b949e;
+      color-scheme: light dark;
+      --target-size: 40px;
+      scroll-padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
+
+      --bg: #0f1419;
+      --surface: #171e26;
+      --surface2: #1f2833;
+      --border: rgba(255, 255, 255, 0.1);
+      --text: #eef2f6;
+      --muted: #93a1b0;
       --accent: #f0a500;
-      --accent-dim: rgba(240, 165, 0, 0.12);
+      --accent-text: #111418;
+      --accent-dim: rgba(240, 165, 0, 0.15);
       --danger: #f85149;
+      --danger-dim: rgba(248, 81, 73, 0.14);
       --green: #3fb950;
+      --green-dim: rgba(63, 185, 80, 0.15);
+      --cyan: #48bfe3;
+      --cyan-dim: rgba(72, 191, 227, 0.15);
+      --blue: #58a6ff;
+      --blue-dim: rgba(88, 166, 255, 0.15);
+      --purple: #b37feb;
+      --purple-dim: rgba(179, 127, 235, 0.16);
+      --shimmer-a: #1b232d;
+      --shimmer-b: #26313f;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    @media (prefers-color-scheme: light) {
+      :root:not([data-theme="dark"]) {
+        --bg: #f3f5f8;
+        --surface: #ffffff;
+        --surface2: #eef2f6;
+        --border: rgba(15, 23, 42, 0.1);
+        --text: #111827;
+        --muted: #5b6676;
+        --accent: #c97d00;
+        --accent-text: #ffffff;
+        --accent-dim: rgba(201, 125, 0, 0.12);
+        --danger: #cf222e;
+        --danger-dim: rgba(207, 34, 46, 0.1);
+        --green: #1a7f37;
+        --green-dim: rgba(26, 127, 55, 0.12);
+        --cyan: #0e7490;
+        --cyan-dim: rgba(14, 116, 144, 0.12);
+        --blue: #1d4ed8;
+        --blue-dim: rgba(29, 78, 216, 0.12);
+        --purple: #7e22ce;
+        --purple-dim: rgba(126, 34, 206, 0.12);
+        --shimmer-a: #e5e9f0;
+        --shimmer-b: #f1f4f9;
+      }
+    }
+
+    :root[data-theme="light"] {
+      color-scheme: light;
+      --bg: #f3f5f8;
+      --surface: #ffffff;
+      --surface2: #eef2f6;
+      --border: rgba(15, 23, 42, 0.1);
+      --text: #111827;
+      --muted: #5b6676;
+      --accent: #c97d00;
+      --accent-text: #ffffff;
+      --accent-dim: rgba(201, 125, 0, 0.12);
+      --danger: #cf222e;
+      --danger-dim: rgba(207, 34, 46, 0.1);
+      --green: #1a7f37;
+      --green-dim: rgba(26, 127, 55, 0.12);
+      --cyan: #0e7490;
+      --cyan-dim: rgba(14, 116, 144, 0.12);
+      --blue: #1d4ed8;
+      --blue-dim: rgba(29, 78, 216, 0.12);
+      --purple: #7e22ce;
+      --purple-dim: rgba(126, 34, 206, 0.12);
+      --shimmer-a: #e5e9f0;
+      --shimmer-b: #f1f4f9;
+    }
+
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+    }
+
+    @media (pointer: coarse) {
+      :root {
+        --target-size: 44px;
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
     body {
       background: var(--bg);
       color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, sans-serif;
-      padding-bottom: 90px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-wrap: break-word;
+      padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
     }
 
+    h1, h2, h3 {
+      text-wrap: balance;
+    }
+
+    /* Sticky Header */
     .header {
       background: var(--surface2);
       border-bottom: 1px solid var(--border);
-      padding: 16px;
+      padding: 12px max(16px, env(safe-area-inset-right, 0px)) 12px max(16px, env(safe-area-inset-left, 0px));
+      padding-top: max(12px, env(safe-area-inset-top, 0px));
       position: sticky;
       top: 0;
-      z-index: 10;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .header h1 {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--accent);
+      flex: 1;
+      min-width: 0;
+    }
+
+    .user-badge {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-dim);
+      border: 1px solid rgba(240, 165, 0, 0.28);
+      border-radius: 999px;
+      padding: 4px 10px;
+      max-width: 140px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .lang-btn {
+      min-width: var(--target-size);
+      min-height: var(--target-size);
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 10px;
+      font-size: 18px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.15s ease, background-color 0.15s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .lang-btn:active { opacity: 0.7; }
+    .lang-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+    /* Banners */
+    .closed-banner {
+      background: var(--danger-dim);
+      border-bottom: 1px solid var(--danger);
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--danger);
+    }
+
+    .deadline-notice {
+      margin: 12px 14px 0;
+      background: var(--accent-dim);
+      border: 1px solid rgba(240, 165, 0, 0.28);
+      border-radius: 12px;
+      padding: 9px 12px;
+      font-size: 12px;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .countdown-badge {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Live Summary Strip */
+    .summary-grid {
+      margin: 12px 14px 0;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .summary-tile {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px 6px;
+      text-align: center;
+    }
+
+    .summary-val {
+      font-size: 17px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.2;
+    }
+
+    .summary-val.is-playing { color: var(--green); }
+    .summary-val.is-no { color: var(--danger); }
+
+    .summary-lbl {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* Sections & Clan Cards */
+    .section {
+      padding: 14px 14px 0;
+    }
+
+    .section-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.7px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 10px;
+      padding: 0 2px;
+    }
+
+    .clan-block {
+      margin-bottom: 12px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      background: var(--surface);
+    }
+
+    .clan-header {
+      background: var(--surface2);
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .clan-count {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .bulk-row {
+      background: var(--bg);
+      padding: 8px 14px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .bulk-btn {
+      min-height: 30px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .bulk-btn:active { transform: scale(0.95); }
+    .bulk-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+    /* Account Rows */
+    .account-row {
+      background: var(--surface);
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .account-row:last-child { border-bottom: none; }
+
+    .account-top {
       display: flex;
       align-items: center;
       gap: 10px;
     }
 
-    .header h1 { font-size: 17px; font-weight: 700; color: var(--accent); flex: 1; }
-
-    .user-badge {
-      font-size: 12px; color: var(--accent);
-      background: var(--accent-dim);
-      border: 1px solid rgba(240, 165, 0, 0.3);
-      border-radius: 20px; padding: 3px 10px;
-    }
-
-    .closed-banner {
-      background: rgba(248, 81, 73, 0.1); border-bottom: 1px solid rgba(248, 81, 73, 0.25);
-      padding: 10px 16px; display: flex; align-items: center; gap: 8px;
-      font-size: 13px; color: var(--danger); position: sticky; top: 57px; z-index: 9;
-    }
-    .closed-banner strong { font-weight: 600; }
-
-    .deadline-notice {
-      margin: 14px 14px 0; background: rgba(240, 165, 0, 0.08);
-      border: 1px solid rgba(240, 165, 0, 0.2); border-radius: 8px;
-      padding: 8px 12px; font-size: 12px; color: var(--accent);
-    }
-
-    .section { padding: 14px 14px 0; }
-    .section-label {
-      font-size: 11px; font-weight: 600; letter-spacing: 0.8px;
-      text-transform: uppercase; color: var(--muted); margin-bottom: 10px;
-    }
-
-    .clan-block {
-      margin-bottom: 12px; border: 1px solid var(--border);
-      border-radius: 12px; overflow: hidden;
-    }
-    .clan-header {
-      background: var(--surface2); padding: 10px 14px;
-      font-size: 13px; font-weight: 600; border-bottom: 1px solid var(--border);
-    }
-
-    .account-row { background: var(--surface); padding: 12px 14px; border-bottom: 1px solid var(--border); }
-    .account-row:last-child { border-bottom: none; }
-
-    .account-top { display: flex; align-items: center; gap: 10px; }
-
     .th {
-      width: 38px; height: 38px; border-radius: 8px;
-      background: var(--surface2); border: 1px solid var(--border);
-      display: flex; flex-direction: column; align-items: center;
-      justify-content: center; flex-shrink: 0;
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
     }
-    .th span:first-child { font-size: 9px; color: var(--muted); line-height: 1; }
-    .th span:last-child { font-size: 16px; font-weight: 700; color: var(--accent); line-height: 1; }
 
-    .account-name { font-size: 14px; font-weight: 600; }
-    .account-tag { font-size: 11px; color: var(--muted); font-family: monospace; margin-top: 2px; }
+    .th span:first-child {
+      font-size: 9px;
+      color: var(--muted);
+      line-height: 1;
+    }
 
-    /* External clan select dropdown */
+    .th span:last-child {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--accent);
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .account-meta {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .account-title-line {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .account-name {
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .mod-badge {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--accent-dim);
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    .account-tag {
+      font-size: 11px;
+      color: var(--muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      margin-top: 2px;
+      overflow-wrap: anywhere;
+    }
+
+    /* External Clan Select */
+    .ext-label {
+      display: block;
+      margin-top: 10px;
+    }
+
+    .ext-label-txt {
+      display: block;
+      font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
     .ext-clan-select {
-      background: var(--surface2) url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%238b949e' viewBox='0 0 16 16'%3E%3Cpath d='M8 11.5l-5-5h10z'/%3E%3C/svg%3E") no-repeat right 10px center;
-      color: var(--text); border: 1px solid var(--border);
-      border-radius: 8px; padding: 8px 30px 8px 12px;
-      font-size: 13px; width: 100%; outline: none;
-      -webkit-appearance: none; appearance: none; margin-top: 10px; margin-bottom: 10px;
+      min-height: var(--target-size);
+      width: 100%;
+      background: var(--surface2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 13px;
+      font-weight: 500;
     }
-    .ext-clan-select:disabled { opacity: 0.5; }
 
-    .pills { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
-    
-    .pill, .pill-ro {
-      padding: 5px 12px; border-radius: 20px; font-size: 12px;
-      font-weight: 500; border: 1.5px solid var(--border);
-      background: transparent; color: var(--muted);
+    .ext-clan-select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .ext-clan-select:disabled { opacity: 0.55; }
+
+    /* Option Pills */
+    .pills {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 10px;
     }
-    .pill { cursor: pointer; transition: all 0.12s; -webkit-tap-highlight-color: transparent; }
-    .pill:active { transform: scale(0.94); }
-    .pill-ro { cursor: default; opacity: 0.55; }
 
-    .sel-no { border-color: var(--danger) !important; background: rgba(248, 81, 73, 0.12) !important; color: var(--danger) !important; opacity: 1 !important; }
-    .sel-cwl_in_clan { border-color: #48BFE3 !important; background: rgba(72, 191, 227, 0.12) !important; color: #48BFE3 !important; opacity: 1 !important; }
-    .sel-farming { border-color: var(--green) !important; background: rgba(63, 185, 80, 0.12) !important; color: var(--green) !important; opacity: 1 !important; }
-    .sel-cwl { border-color: var(--accent) !important; background: var(--accent-dim) !important; color: var(--accent) !important; opacity: 1 !important; }
-    .sel-lazy { border-color: var(--accent) !important; background: var(--accent-dim) !important; color: var(--accent) !important; opacity: 1 !important; }
-    .sel-cwl_comp { border-color: #2E5BFF !important; background: rgba(46, 91, 255, 0.12) !important; color: #2E5BFF !important; opacity: 1 !important; }
-    .sel-cwl_fwa { border-color: #9D4EDD !important; background: rgba(157, 78, 221, 0.12) !important; color: #9D4EDD !important; opacity: 1 !important; }
+    .pill {
+      min-height: var(--target-size);
+      min-width: var(--target-size);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 500;
+      border: 1.5px solid var(--border);
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: transform 0.12s ease, background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
 
+    .pill:active { transform: scale(0.95); }
+    .pill:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .pill:disabled { cursor: default; opacity: 0.55; transform: none; }
+
+    .pill.sel-default {
+      border-color: var(--accent) !important;
+      background: var(--accent-dim) !important;
+      color: var(--accent) !important;
+      font-weight: 600;
+      opacity: 1 !important;
+    }
+
+    .pill.sel-no {
+      border-color: var(--danger) !important;
+      background: var(--danger-dim) !important;
+      color: var(--danger) !important;
+    }
+
+    .pill.sel-cwl_in_clan {
+      border-color: var(--cyan) !important;
+      background: var(--cyan-dim) !important;
+      color: var(--cyan) !important;
+    }
+
+    .pill.sel-farming {
+      border-color: var(--green) !important;
+      background: var(--green-dim) !important;
+      color: var(--green) !important;
+    }
+
+    .pill.sel-cwl,
+    .pill.sel-lazy {
+      border-color: var(--accent) !important;
+      background: var(--accent-dim) !important;
+      color: var(--accent) !important;
+    }
+
+    .pill.sel-war,
+    .pill.sel-cwl_comp {
+      border-color: var(--blue) !important;
+      background: var(--blue-dim) !important;
+      color: var(--blue) !important;
+    }
+
+    .pill.sel-cwl_fwa {
+      border-color: var(--purple) !important;
+      background: var(--purple-dim) !important;
+      color: var(--purple) !important;
+    }
+
+    /* Sticky Bottom Save Bar */
     .save-bar {
-      position: fixed; bottom: 0; left: 0; right: 0; padding: 12px 14px;
-      padding-bottom: max(12px, env(safe-area-inset-bottom));
-      background: linear-gradient(transparent, var(--bg) 35%);
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 20;
+      background: var(--bg);
+      border-top: 1px solid var(--border);
+      padding: 10px max(14px, env(safe-area-inset-right, 0px)) max(12px, env(safe-area-inset-bottom, 0px)) max(14px, env(safe-area-inset-left, 0px));
     }
+
+    .guard-note {
+      font-size: 11px;
+      color: var(--muted);
+      text-align: center;
+      margin-bottom: 6px;
+    }
+
     .save-btn {
-      width: 100%; padding: 14px; border-radius: 12px; border: none;
-      background: var(--accent); color: #000; font-size: 15px;
-      font-weight: 700; cursor: pointer; transition: opacity 0.15s;
+      width: 100%;
+      min-height: 46px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      border: none;
+      background: var(--accent);
+      color: var(--accent-text);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: opacity 0.15s ease;
     }
-    .save-btn:disabled { background: var(--surface2); color: var(--muted); cursor: not-allowed; }
 
+    .save-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .save-btn:disabled {
+      background: var(--surface2);
+      color: var(--muted);
+      cursor: not-allowed;
+    }
+
+    /* Empty / Error / Loading Skeleton States */
     .state {
-      display: flex; flex-direction: column; align-items: center;
-      justify-content: center; min-height: 50vh; gap: 10px; text-align: center; padding: 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 60vh;
+      gap: 10px;
+      text-align: center;
+      padding: 24px;
     }
-    .state-icon { font-size: 36px; }
-    .state-title { font-size: 16px; font-weight: 600; }
-    .state-desc { font-size: 13px; color: var(--muted); max-width: 260px; line-height: 1.5; }
 
-    .spinner {
-      width: 28px; height: 28px; border: 3px solid var(--border);
-      border-top-color: var(--accent); border-radius: 50%; animation: spin 0.8s linear infinite;
+    .state-icon { font-size: 38px; }
+    .state-title { font-size: 16px; font-weight: 700; }
+    .state-desc { font-size: 13px; color: var(--muted); max-width: 280px; line-height: 1.5; }
+
+    .retry-btn {
+      margin-top: 6px;
+      min-height: 44px;
+      padding: 10px 18px;
+      border-radius: 12px;
+      border: none;
+      background: var(--accent);
+      color: var(--accent-text);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
     }
-    @keyframes spin { to { transform: rotate(360deg); } }
 
+    .skeleton-wrap {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .skeleton-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .skeleton-box {
+      border-radius: 12px;
+      background: linear-gradient(90deg, var(--shimmer-a) 25%, var(--shimmer-b) 50%, var(--shimmer-a) 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.3s infinite linear;
+    }
+
+    @keyframes shimmer {
+      0% { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
+
+    /* Toast */
     .toast {
-      position: fixed; top: 16px; left: 50%; transform: translateX(-50%) translateY(-60px);
-      background: var(--surface2); border: 1px solid var(--border);
-      border-radius: 8px; padding: 10px 16px; font-size: 13px;
-      font-weight: 500; white-space: nowrap; transition: transform 0.25s; z-index: 999;
+      position: fixed;
+      top: max(16px, env(safe-area-inset-top, 0px));
+      left: 50%;
+      transform: translateX(-50%) translateY(-80px);
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 10px 18px;
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: transform 0.25s ease;
+      z-index: 999;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
     }
-    .toast.show { transform: translateX(-50%) translateY(0); }
-    .toast.ok { color: var(--green); border-color: rgba(63, 185, 80, 0.4); }
-    .toast.err { color: var(--danger); border-color: rgba(248, 81, 73, 0.4); }
 
-    .lang-btn {
-      background: none; border: none; font-size: 18px; cursor: pointer;
-      padding: 0 2px; opacity: 0.8; -webkit-tap-highlight-color: transparent;
-    }
+    .toast.show { transform: translateX(-50%) translateY(0); }
+    .toast.ok { color: var(--green); border-color: var(--green); }
+    .toast.err { color: var(--danger); border-color: var(--danger); }
   </style>
 </head>
 
 <body>
 
   <div id="root"></div>
-  <div class="toast" id="toast"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script>
     var GAS_URL = 'https://script.google.com/macros/s/AKfycbxSx61-r9jSjxAtCNm6sehzVwESXwKAGgkdMu7eLlsfIH2-jvfyv0-lORk0-5j76g/exec';
 
     var tg = window.Telegram && window.Telegram.WebApp;
-    if (tg) { tg.ready(); tg.expand(); }
+    if (tg) {
+      tg.ready();
+      tg.expand();
+    }
 
-    var username = tg && tg.initDataUnsafe && tg.initDataUnsafe.user ? tg.initDataUnsafe.user.username : null;
+    var tgUser = tg && tg.initDataUnsafe && tg.initDataUnsafe.user ? tg.initDataUnsafe.user : null;
+    var username = tgUser ? tgUser.username : null;
     var initData = tg ? (tg.initData || '') : '';
 
-    var choices = {};
-    var isClosed = false;
-
-    var lang = (tg && tg.initDataUnsafe && tg.initDataUnsafe.user && tg.initDataUnsafe.user.language_code === 'en') ? 'en' : 'it';
+    var DEFAULT_OPTIONS = [{ key: 'no', label: 'No' }];
+    var OPTION_EMOJIS = {
+      no: '🙅',
+      cwl_in_clan: '🏹',
+      farming: '🚜',
+      lazy: '🥱',
+      cwl: '⚔️',
+      war: '💣',
+      cwl_comp: '💣',
+      cwl_fwa: '💎'
+    };
 
     var STRINGS = {
       it: {
-        title: '⚔️ Registrazione CWL', your_accounts: 'I tuoi account',
-        no_accounts: 'Nessun account trovato', no_accounts_desc: 'Chiedi a un admin di registrarti con /register.',
-        save_btn: 'Salva le scelte', saving: 'Salvataggio...', saved: 'Salvato!', save_failed: 'Salvataggio fallito',
-        network_error: 'Errore di rete', not_telegram: 'Apri questa app da Telegram',
-        closed_banner: 'Registrazioni chiuse — scadenza:', deadline_notice: '⏰ Le registrazioni chiudono il',
-        loading: 'Caricamento...', external_title: '🌍 Giocatori Senza Clan', no_ext_clans: 'Nessun clan disponibile al momento.'
+        title: '⚔️ Registrazione CWL',
+        your_accounts: 'I tuoi account',
+        no_accounts: 'Nessun account trovato',
+        no_accounts_desc: 'Chiedi a un admin di registrarti con /registra.',
+        save_clean: '✅ Tutto salvato',
+        save_dirty: function (n) { return '💾 Salva ' + n + ' ' + (n === 1 ? 'modifica' : 'modifiche'); },
+        saving: '⏳ Salvataggio...',
+        saved: '✅ Scelte salvate!',
+        save_failed: 'Salvataggio fallito',
+        network_error: 'Errore di connessione',
+        network_error_desc: 'Impossibile raggiungere il server. Riprova tra un attimo.',
+        not_telegram: 'Apri questa app da Telegram',
+        closed_banner: 'Registrazioni chiuse · Scadenza:',
+        deadline_label: 'Scadenza:',
+        closing_guard: '🛡️ Protezione chiusura attiva',
+        modified: 'Modificato',
+        playing: 'Partecipano',
+        not_playing: 'No',
+        total: 'Totali',
+        set_all: 'Imposta tutti:',
+        external_title: '🌍 Giocatori Senza Clan',
+        target_clan: 'Clan di destinazione',
+        no_ext_clans: 'Nessun clan disponibile al momento.',
+        retry: '🔄 Riprova',
+        switch_lang: 'Passa a Inglese'
       },
       en: {
-        title: '⚔️ CWL Registration', your_accounts: 'Your Accounts',
-        no_accounts: 'No accounts found', no_accounts_desc: 'Ask an admin to register you with /register.',
-        save_btn: 'Save choices', saving: 'Saving...', saved: 'Saved!', save_failed: 'Save failed',
-        network_error: 'Network error', not_telegram: 'Open this app from Telegram',
-        closed_banner: 'Registration closed — deadline was', deadline_notice: '⏰ Registration closes on',
-        loading: 'Loading...', external_title: '🌍 Clanless Players', no_ext_clans: 'No clans currently available.'
+        title: '⚔️ CWL Registration',
+        your_accounts: 'Your Accounts',
+        no_accounts: 'No accounts found',
+        no_accounts_desc: 'Ask an admin to register you with /register.',
+        save_clean: '✅ All saved',
+        save_dirty: function (n) { return '💾 Save ' + n + ' ' + (n === 1 ? 'change' : 'changes'); },
+        saving: '⏳ Saving...',
+        saved: '✅ Choices saved!',
+        save_failed: 'Save failed',
+        network_error: 'Connection error',
+        network_error_desc: 'Could not reach the server. Please try again.',
+        not_telegram: 'Open this app from Telegram',
+        closed_banner: 'Registration closed · Deadline:',
+        deadline_label: 'Deadline:',
+        closing_guard: '🛡️ Unsaved exit guard on',
+        modified: 'Modified',
+        playing: 'Playing',
+        not_playing: 'No',
+        total: 'Total',
+        set_all: 'Set all:',
+        external_title: '🌍 Clanless Players',
+        target_clan: 'Target clan',
+        no_ext_clans: 'No clans currently available.',
+        retry: '🔄 Retry',
+        switch_lang: 'Switch to Italian'
       }
     };
 
-    function T(key) { return STRINGS[lang][key] || STRINGS['en'][key] || key; }
+    var lang = (tgUser && tgUser.language_code && String(tgUser.language_code).toLowerCase().indexOf('en') === 0) ? 'en' : 'it';
+    var baselineChoices = {};
+    var draftChoices = {};
+    var isClosed = false;
+    var isSaving = false;
+    var deadlineMs = null;
+    var countdownTimer = null;
 
-    function toggleLang() {
-      lang = lang === 'it' ? 'en' : 'it';
-      if (window._lastRes) render(window._lastRes);
-      if (tg && tg.HapticFeedback) tg.HapticFeedback.selectionChanged();
+    function T(key, arg) {
+      var val = STRINGS[lang][key] !== undefined ? STRINGS[lang][key] : (STRINGS.en[key] !== undefined ? STRINGS.en[key] : key);
+      return typeof val === 'function' ? val(arg) : val;
     }
 
-    var DEFAULT_OPTIONS = [{ key: 'no', label: 'No' }];
+    function esc(s) {
+      return String(s === null || s === undefined ? '' : s)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
 
-    function esc(s) { return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+    function applyTelegramTheme() {
+      var scheme = (tg && tg.colorScheme)
+        ? tg.colorScheme
+        : (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+
+      document.documentElement.setAttribute('data-theme', scheme);
+
+      if (tg && tg.themeParams) {
+        var tp = tg.themeParams;
+        var rootStyle = document.documentElement.style;
+        if (tp.bg_color) rootStyle.setProperty('--bg', tp.bg_color);
+        if (tp.secondary_bg_color) rootStyle.setProperty('--surface', tp.secondary_bg_color);
+        if (tp.text_color) rootStyle.setProperty('--text', tp.text_color);
+        if (tp.hint_color) rootStyle.setProperty('--muted', tp.hint_color);
+      }
+
+      if (tg) {
+        try { tg.setHeaderColor(scheme === 'light' ? '#eef2f6' : '#1f2833'); } catch (e) {}
+        try { tg.setBackgroundColor(tg.themeParams && tg.themeParams.bg_color ? tg.themeParams.bg_color : (scheme === 'light' ? '#f3f5f8' : '#0f1419')); } catch (e) {}
+      }
+    }
+
+    applyTelegramTheme();
+    if (tg && typeof tg.onEvent === 'function') {
+      tg.onEvent('themeChanged', applyTelegramTheme);
+    } else if (window.matchMedia) {
+      var mql = window.matchMedia('(prefers-color-scheme: light)');
+      if (typeof mql.addEventListener === 'function') {
+        mql.addEventListener('change', applyTelegramTheme);
+      }
+    }
+
+    /**
+     * Parses "dd-MM-yyyy HH:mm" interpreted in Europe/Rome timezone.
+     */
+    function parseRomeDeadlineMs(str) {
+      var m = String(str || '').match(/^(\d{2})-(\d{2})-(\d{4})\s+(\d{2}):(\d{2})$/);
+      if (!m) return null;
+      var day = parseInt(m[1], 10);
+      var month = parseInt(m[2], 10);
+      var year = parseInt(m[3], 10);
+      var hour = parseInt(m[4], 10);
+      var minute = parseInt(m[5], 10);
+
+      var approxUtc = Date.UTC(year, month - 1, day, hour, minute);
+      try {
+        var fmt = new Intl.DateTimeFormat('en-US', {
+          timeZone: 'Europe/Rome',
+          timeZoneName: 'shortOffset'
+        });
+        var parts = fmt.formatToParts(new Date(approxUtc));
+        var tzPart = parts.find(function (p) { return p.type === 'timeZoneName'; });
+        var offMatch = tzPart ? tzPart.value.match(/GMT([+-])(\d{1,2})(?::?(\d{2}))?/) : null;
+        if (offMatch) {
+          var sign = offMatch[1] === '-' ? -1 : 1;
+          var oh = parseInt(offMatch[2], 10);
+          var om = parseInt(offMatch[3] || '0', 10);
+          var offsetMs = sign * (oh * 60 + om) * 60000;
+          return approxUtc - offsetMs;
+        }
+      } catch (e) {
+        // Fallback to local interpretation if Intl timeZoneName isn't supported
+      }
+      return new Date(year, month - 1, day, hour, minute).getTime();
+    }
+
+    function formatCountdown(targetMs) {
+      if (!targetMs || isNaN(targetMs)) return '';
+      var diff = Math.max(0, targetMs - Date.now());
+      var d = Math.floor(diff / 86400000);
+      var h = Math.floor((diff % 86400000) / 3600000);
+      var m = Math.floor((diff % 3600000) / 60000);
+      var s = Math.floor((diff % 60000) / 1000);
+      var unitD = lang === 'it' ? 'g' : 'd';
+      if (d > 0) return d + unitD + ' ' + h + 'h ' + m + 'm';
+      return h + 'h ' + String(m).padStart(2, '0') + 'm ' + String(s).padStart(2, '0') + 's';
+    }
+
+    function initChoicesFromResponse(res) {
+      baselineChoices = {};
+      draftChoices = {};
+      var extClans = res.availableExtClans || [];
+      var defaultExt = extClans.length > 0 ? extClans[0].clanTag : '';
+
+      (res.clans || []).forEach(function (clan) {
+        var isUnknown = clan.clanTag === 'UNKNOWN';
+        (clan.accounts || []).forEach(function (p) {
+          var saved = p.savedChoice || 'no';
+          var targetClan = isUnknown ? (p.savedTargetClan || defaultExt) : clan.clanTag;
+          baselineChoices[p.tag] = { choice: saved, targetClan: targetClan };
+          draftChoices[p.tag] = { choice: saved, targetClan: targetClan };
+        });
+      });
+    }
+
+    function isAccountDirty(tag) {
+      var b = baselineChoices[tag];
+      var d = draftChoices[tag];
+      if (!b || !d) return false;
+      return b.choice !== d.choice || b.targetClan !== d.targetClan;
+    }
+
+    function getDirtyCount() {
+      return Object.keys(draftChoices).filter(isAccountDirty).length;
+    }
+
+    function syncClosingConfirmation() {
+      if (!tg) return;
+      try {
+        if (!isClosed && getDirtyCount() > 0) {
+          if (typeof tg.enableClosingConfirmation === 'function') tg.enableClosingConfirmation();
+        } else {
+          if (typeof tg.disableClosingConfirmation === 'function') tg.disableClosingConfirmation();
+        }
+      } catch (e) {}
+    }
 
     function toast(msg, type) {
       var t = document.getElementById('toast');
-      t.textContent = msg; t.className = 'toast ' + (type || 'ok');
+      t.textContent = msg;
+      t.className = 'toast ' + (type || 'ok');
       setTimeout(function () { t.classList.add('show'); }, 10);
-      setTimeout(function () { t.classList.remove('show'); }, 2600);
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(function () { t.classList.remove('show'); }, 2600);
     }
 
-    function setRoot(html) { document.getElementById('root').innerHTML = html; }
-
-    // Renders the individual pills
-    function buildPills(tag, options, savedValue, readOnly) {
-      return options.map(function (opt) {
-        var selClass = savedValue === opt.key ? ' sel-' + opt.key : '';
-        if (readOnly) {
-          return '<span class="pill-ro' + selClass + '">' + esc(opt.label) + '</span>';
-        } else {
-          return '<button class="pill' + selClass + '" onclick="pick(\'' + tag.replace(/'/g, "\\'") + '\',\'' + opt.key + '\',this)">' + esc(opt.label) + '</button>';
-        }
-      }).join('');
+    function setRoot(html) {
+      document.getElementById('root').innerHTML = html;
     }
 
-    function pick(tag, key, el) {
-      if (isClosed) return;
-      choices[tag].choice = key;
-      var row = el.parentElement;
-      row.querySelectorAll('.pill').forEach(function (p) { p.className = 'pill'; });
-      el.className = 'pill sel-' + key;
-      if (tg && tg.HapticFeedback) tg.HapticFeedback.selectionChanged();
+    function buildHeader() {
+      return '<header class="header">' +
+        '<h1>' + T('title') + '</h1>' +
+        (username ? '<span class="user-badge">@' + esc(username) + '</span>' : '') +
+        '<button type="button" class="lang-btn" data-action="toggle-lang" aria-label="' + esc(T('switch_lang')) + '">' +
+        (lang === 'it' ? '🇮🇹' : '🇬🇧') +
+        '</button></header>';
     }
 
-    // Handles changing the target clan for clanless players
-    function changeExtClan(tag, newClanTag) {
-      if (isClosed) return;
-      choices[tag].targetClan = newClanTag;
-      choices[tag].choice = 'no'; // reset choice to avoid carrying over invalid options
-      
-      var clanCfg = window._lastRes.availableExtClans.find(function(c) { return c.clanTag === newClanTag; });
-      var opts = clanCfg ? clanCfg.options : DEFAULT_OPTIONS;
-      
-      var container = document.getElementById('pills-' + tag.replace(/#/g, ''));
-      if(container) container.innerHTML = buildPills(tag, opts, 'no', isClosed);
-      
-      if (tg && tg.HapticFeedback) tg.HapticFeedback.selectionChanged();
+    function renderLoading() {
+      setRoot(
+        buildHeader() +
+        '<div class="skeleton-wrap">' +
+          '<div class="skeleton-box" style="height:42px"></div>' +
+          '<div class="skeleton-grid">' +
+            '<div class="skeleton-box" style="height:56px"></div>' +
+            '<div class="skeleton-box" style="height:56px"></div>' +
+            '<div class="skeleton-box" style="height:56px"></div>' +
+          '</div>' +
+          '<div class="skeleton-box" style="height:175px"></div>' +
+          '<div class="skeleton-box" style="height:130px"></div>' +
+        '</div>'
+      );
+    }
+
+    function renderError(title, desc, showRetry) {
+      setRoot(
+        buildHeader() +
+        '<div class="state">' +
+          '<div class="state-icon">📡</div>' +
+          '<div class="state-title">' + esc(title) + '</div>' +
+          (desc ? '<div class="state-desc">' + esc(desc) + '</div>' : '') +
+          (showRetry ? '<button type="button" class="retry-btn" data-action="retry">' + T('retry') + '</button>' : '') +
+        '</div>'
+      );
     }
 
     function render(res) {
-      isClosed = res.isClosed;
-      var clans = res.clans;
+      isClosed = Boolean(res.isClosed);
+      deadlineMs = parseRomeDeadlineMs(res.deadline);
+      var clans = res.clans || [];
       var extClans = res.availableExtClans || [];
-      var deadline = res.deadline;
+      var deadline = res.deadline || '';
 
-      var headerHtml = '<div class="header"><h1>' + T('title') + '</h1><span class="user-badge">@' + esc(username) + '</span><button class="lang-btn" onclick="toggleLang()">' + (lang === 'it' ? '🇮🇹' : '🇬🇧') + '</button></div>';
-      var bannerHtml = isClosed ? '<div class="closed-banner">🔒 <span><strong>' + T('closed_banner') + '</strong> ' + esc(deadline) + '</span></div>' : '';
+      var headerHtml = buildHeader();
+      var bannerHtml = isClosed
+        ? '<div class="closed-banner">🔒 <span><strong>' + T('closed_banner') + '</strong> ' + esc(deadline) + '</span></div>'
+        : '';
 
-      if (!clans || clans.length === 0) {
-        setRoot(headerHtml + bannerHtml + '<div class="state"><div class="state-icon">👤</div><div class="state-title">' + T('no_accounts') + '</div><div class="state-desc">' + T('no_accounts_desc') + '</div></div>');
+      if (clans.length === 0) {
+        syncClosingConfirmation();
+        setRoot(
+          headerHtml + bannerHtml +
+          '<div class="state">' +
+            '<div class="state-icon">👤</div>' +
+            '<div class="state-title">' + T('no_accounts') + '</div>' +
+            '<div class="state-desc">' + T('no_accounts_desc') + '</div>' +
+          '</div>'
+        );
         return;
       }
 
-      var noticeHtml = !isClosed ? '<div class="deadline-notice">' + T('deadline_notice') + ' ' + esc(deadline) + '</div>' : '';
-      var body = noticeHtml + '<div class="section"><div class="section-label">' + T('your_accounts') + '</div>';
+      // Summary totals from current draftChoices
+      var totalAccounts = 0;
+      var noCount = 0;
+      clans.forEach(function (c) {
+        (c.accounts || []).forEach(function (p) {
+          totalAccounts++;
+          var ch = draftChoices[p.tag] ? draftChoices[p.tag].choice : 'no';
+          if (ch === 'no') noCount++;
+        });
+      });
+      var playingCount = totalAccounts - noCount;
+
+      var countdownStr = !isClosed && deadlineMs ? formatCountdown(deadlineMs) : '';
+      var noticeHtml = !isClosed
+        ? '<div class="deadline-notice">' +
+            '<span>⏰ ' + T('deadline_label') + ' <strong>' + esc(deadline) + '</strong></span>' +
+            (countdownStr ? '<span class="countdown-badge" id="countdownBadge">' + esc(countdownStr) + '</span>' : '') +
+          '</div>'
+        : '';
+
+      var summaryHtml =
+        '<div class="summary-grid">' +
+          '<div class="summary-tile"><div class="summary-val is-playing">' + playingCount + '</div><div class="summary-lbl">✅ ' + T('playing') + '</div></div>' +
+          '<div class="summary-tile"><div class="summary-val is-no">' + noCount + '</div><div class="summary-lbl">🙅 ' + T('not_playing') + '</div></div>' +
+          '<div class="summary-tile"><div class="summary-val">' + totalAccounts + '</div><div class="summary-lbl">👥 ' + T('total') + '</div></div>' +
+        '</div>';
+
+      var body = noticeHtml + summaryHtml + '<div class="section"><div class="section-label">' + T('your_accounts') + '</div>';
 
       clans.forEach(function (clan) {
         var isUnknown = clan.clanTag === 'UNKNOWN';
         var title = isUnknown ? T('external_title') : esc(clan.emoji || '🛡️') + ' ' + esc(clan.clanName);
-        
-        body += '<div class="clan-block"><div class="clan-header">' + title + '</div>';
+        var accs = clan.accounts || [];
 
-        clan.accounts.forEach(function (p) {
-          var selClan = p.savedTargetClan || (extClans.length > 0 ? extClans[0].clanTag : '');
-          var options = clan.options || DEFAULT_OPTIONS;
-          var saved = p.savedChoice || 'no';
+        body += '<section class="clan-block">' +
+          '<div class="clan-header"><span>' + title + '</span><span class="clan-count">' + accs.length + '</span></div>';
 
-          // Override options if player is external and we have external clans
-          if (isUnknown && extClans.length > 0) {
-            var currentExtClan = extClans.find(function(c) { return c.clanTag === selClan; }) || extClans[0];
-            options = currentExtClan.options;
-            selClan = currentExtClan.clanTag;
-          }
+        // 1-tap bulk set row for multi-account clans when registration is open
+        if (!isUnknown && !isClosed && accs.length > 1) {
+          var clanOpts = (clan.options && clan.options.length) ? clan.options : DEFAULT_OPTIONS;
+          var bulkBtns = clanOpts.slice(0, 3).map(function (opt) {
+            var em = OPTION_EMOJIS[opt.key] || '▫️';
+            return '<button type="button" class="bulk-btn" data-action="bulk-clan" data-clan="' + esc(clan.clanTag) + '" data-key="' + esc(opt.key) + '">' +
+              em + ' ' + esc(opt.label) + '</button>';
+          }).join('');
+          body += '<div class="bulk-row"><span>' + T('set_all') + '</span>' + bulkBtns + '</div>';
+        }
 
-          // Setup the choices object payload
-          choices[p.tag] = { choice: saved, targetClan: isUnknown ? selClan : clan.clanTag };
-
-          var pills = buildPills(p.tag, options, saved, isClosed);
+        accs.forEach(function (p) {
+          var draft = draftChoices[p.tag] || { choice: 'no', targetClan: clan.clanTag };
+          var options = (clan.options && clan.options.length) ? clan.options : DEFAULT_OPTIONS;
           var extSelector = '';
 
-          // Dropdown injection for external players
           if (isUnknown && extClans.length > 0) {
-             var optsHtml = extClans.map(function(ec) {
-               return '<option value="' + ec.clanTag + '" ' + (ec.clanTag === selClan ? 'selected' : '') + '>' + esc(ec.emoji + ' ' + ec.clanName) + '</option>';
-             }).join('');
-             extSelector = '<select class="ext-clan-select" onchange="changeExtClan(\'' + p.tag + '\', this.value)" ' + (isClosed ? 'disabled' : '') + '>' + optsHtml + '</select>';
+            var currentExt = extClans.find(function (c) { return c.clanTag === draft.targetClan; }) || extClans[0];
+            options = currentExt.options || DEFAULT_OPTIONS;
+            var optsHtml = extClans.map(function (ec) {
+              return '<option value="' + esc(ec.clanTag) + '"' + (ec.clanTag === currentExt.clanTag ? ' selected' : '') + '>' +
+                esc((ec.emoji || '🛡️') + ' ' + ec.clanName) + '</option>';
+            }).join('');
+
+            extSelector =
+              '<label class="ext-label">' +
+                '<span class="ext-label-txt">' + T('target_clan') + '</span>' +
+                '<select class="ext-clan-select" data-action="ext-clan" data-tag="' + esc(p.tag) + '"' + (isClosed ? ' disabled' : '') + '>' +
+                  optsHtml +
+                '</select>' +
+              '</label>';
           } else if (isUnknown) {
-             extSelector = '<div style="margin: 8px 0; font-size:12px; color:var(--danger);">' + T('no_ext_clans') + '</div>';
+            extSelector = '<div style="margin:8px 0;font-size:12px;color:var(--danger);">' + T('no_ext_clans') + '</div>';
           }
+
+          var pillsHtml = options.map(function (opt) {
+            var isSel = draft.choice === opt.key;
+            var selClass = isSel ? (' sel-default sel-' + esc(opt.key)) : '';
+            var em = OPTION_EMOJIS[opt.key] || '▫️';
+            return '<button type="button" class="pill' + selClass + '" data-action="pick" data-tag="' + esc(p.tag) + '" data-key="' + esc(opt.key) + '" aria-pressed="' + isSel + '"' + (isClosed ? ' disabled' : '') + '>' +
+              '<span>' + em + '</span><span>' + esc(opt.label) + '</span>' +
+              '</button>';
+          }).join('');
+
+          var modBadge = (!isClosed && isAccountDirty(p.tag))
+            ? '<span class="mod-badge">• ' + T('modified') + '</span>'
+            : '';
 
           body +=
             '<div class="account-row">' +
-            '<div class="account-top">' +
-            '<div class="th"><span>TH</span><span>' + esc(p.thLevel) + '</span></div>' +
-            '<div><div class="account-name">' + esc(p.playerName) + '</div>' +
-            '<div class="account-tag">' + esc(p.tag) + '</div></div>' +
-            '</div>' +
-            extSelector +
-            '<div class="pills" id="pills-' + p.tag.replace(/#/g, '') + '">' + pills + '</div>' +
+              '<div class="account-top">' +
+                '<div class="th"><span>TH</span><span>' + esc(p.thLevel) + '</span></div>' +
+                '<div class="account-meta">' +
+                  '<div class="account-title-line"><span class="account-name">' + esc(p.playerName) + '</span>' + modBadge + '</div>' +
+                  '<div class="account-tag">' + esc(p.tag) + '</div>' +
+                '</div>' +
+              '</div>' +
+              extSelector +
+              '<div class="pills" role="group" aria-label="' + esc(p.playerName) + '">' + pillsHtml + '</div>' +
             '</div>';
         });
 
-        body += '</div>';
+        body += '</section>';
       });
 
       body += '</div>';
 
-      var saveBar = isClosed ? '' : '<div class="save-bar"><button class="save-btn" id="saveBtn" onclick="save()">' + T('save_btn') + '</button></div>';
+      var dirtyCount = getDirtyCount();
+      var saveBar = '';
+      if (!isClosed) {
+        var btnDisabled = isSaving || dirtyCount === 0;
+        var btnLabel = isSaving ? T('saving') : (dirtyCount === 0 ? T('save_clean') : T('save_dirty', dirtyCount));
+        var guardNote = dirtyCount > 0 ? '<div class="guard-note">' + T('closing_guard') + '</div>' : '';
+        saveBar =
+          '<div class="save-bar">' +
+            guardNote +
+            '<button type="button" class="save-btn" data-action="save"' + (btnDisabled ? ' disabled' : '') + '>' + btnLabel + '</button>' +
+          '</div>';
+      }
+
+      syncClosingConfirmation();
       setRoot(headerHtml + bannerHtml + body + saveBar);
+      startCountdownTimer();
+    }
+
+    function startCountdownTimer() {
+      if (countdownTimer) return;
+      countdownTimer = setInterval(function () {
+        var el = document.getElementById('countdownBadge');
+        if (el && !isClosed && deadlineMs) {
+          el.textContent = formatCountdown(deadlineMs);
+        }
+      }, 1000);
     }
 
     function save() {
-      if (isClosed) return;
+      if (isClosed || isSaving || getDirtyCount() === 0) return;
 
-      var btn = document.getElementById('saveBtn');
-      btn.disabled = true; btn.textContent = T('saving');
+      isSaving = true;
+      render(window._lastRes);
 
-      var url = GAS_URL + '?action=saveChoices&initData=' + encodeURIComponent(initData) + '&choices=' + encodeURIComponent(JSON.stringify(choices));
+      var url = GAS_URL + '?action=saveChoices&initData=' + encodeURIComponent(initData) + '&choices=' + encodeURIComponent(JSON.stringify(draftChoices));
 
       fetch(url)
         .then(function (r) { return r.json(); })
         .then(function (res) {
           if (res.ok) {
+            Object.keys(draftChoices).forEach(function (tag) {
+              baselineChoices[tag] = {
+                choice: draftChoices[tag].choice,
+                targetClan: draftChoices[tag].targetClan
+              };
+            });
+            isSaving = false;
+            render(window._lastRes);
             toast(T('saved'), 'ok');
             if (tg && tg.HapticFeedback) tg.HapticFeedback.notificationOccurred('success');
           } else {
-            toast(res.error || T('save_failed'), 'err');
+            isSaving = false;
             if (res.error && res.error.toLowerCase().indexOf('closed') > -1) {
-              isClosed = true; setTimeout(function () { location.reload(); }, 1500);
+              window._lastRes.isClosed = true;
             }
+            render(window._lastRes);
+            toast(res.error || T('save_failed'), 'err');
+            if (tg && tg.HapticFeedback) tg.HapticFeedback.notificationOccurred('error');
           }
         })
-        .catch(function (e) { toast(T('network_error') + ': ' + e.message, 'err'); })
-        .finally(function () { if (btn) { btn.disabled = false; btn.textContent = T('save_btn'); } });
+        .catch(function (e) {
+          isSaving = false;
+          render(window._lastRes);
+          toast(T('network_error') + ': ' + e.message, 'err');
+        });
     }
 
-    setRoot('<div class="state"><div class="spinner"></div><div class="state-desc" style="margin-top:12px">' + T('loading') + '</div></div>');
+    function loadAccounts() {
+      renderLoading();
 
-    if (!initData) {
-      setRoot('<div class="state"><div class="state-icon">⚠️</div><div class="state-title">' + T('not_telegram') + '</div></div>');
-    } else {
+      if (!initData) {
+        renderError(T('not_telegram'), '', false);
+        return;
+      }
+
       fetch(GAS_URL + '?action=getAccounts&initData=' + encodeURIComponent(initData))
         .then(function (r) { return r.json(); })
         .then(function (res) {
           if (!res.ok) {
-            setRoot('<div class="state"><div class="state-icon">⚠️</div><div class="state-title">' + esc(res.error) + '</div></div>');
+            renderError(res.error || T('network_error'), '', true);
             return;
           }
           window._lastRes = res;
+          initChoicesFromResponse(res);
           render(res);
         })
         .catch(function (e) {
-          setRoot('<div class="state"><div class="state-icon">⚠️</div><div class="state-title">' + T('network_error') + '</div><div class="state-desc">' + esc(e.message) + '</div></div>');
+          renderError(T('network_error'), e.message || T('network_error_desc'), true);
         });
     }
+
+    // Delegated UI events
+    document.getElementById('root').addEventListener('click', function (e) {
+      var btn = e.target.closest('button[data-action]');
+      if (!btn) return;
+      var action = btn.getAttribute('data-action');
+
+      if (action === 'toggle-lang') {
+        lang = lang === 'it' ? 'en' : 'it';
+        if (tg && tg.HapticFeedback) tg.HapticFeedback.selectionChanged();
+        if (window._lastRes) render(window._lastRes);
+        else loadAccounts();
+        return;
+      }
+
+      if (action === 'retry') {
+        loadAccounts();
+        return;
+      }
+
+      if (action === 'save') {
+        save();
+        return;
+      }
+
+      if (isClosed) return;
+
+      if (action === 'pick') {
+        var tag = btn.getAttribute('data-tag');
+        var key = btn.getAttribute('data-key');
+        if (tag && draftChoices[tag]) {
+          draftChoices[tag].choice = key;
+          if (tg && tg.HapticFeedback) tg.HapticFeedback.selectionChanged();
+          render(window._lastRes);
+        }
+        return;
+      }
+
+      if (action === 'bulk-clan') {
+        var clanTag = btn.getAttribute('data-clan');
+        var bulkKey = btn.getAttribute('data-key');
+        var clan = (window._lastRes && window._lastRes.clans || []).find(function (c) { return c.clanTag === clanTag; });
+        if (clan) {
+          (clan.accounts || []).forEach(function (acc) {
+            if (draftChoices[acc.tag]) draftChoices[acc.tag].choice = bulkKey;
+          });
+          if (tg && tg.HapticFeedback) tg.HapticFeedback.selectionChanged();
+          render(window._lastRes);
+        }
+      }
+    });
+
+    document.getElementById('root').addEventListener('change', function (e) {
+      var sel = e.target.closest('select[data-action="ext-clan"]');
+      if (!sel || isClosed) return;
+      var tag = sel.getAttribute('data-tag');
+      var newClanTag = sel.value;
+      if (!tag || !draftChoices[tag]) return;
+
+      draftChoices[tag].targetClan = newClanTag;
+      var extClans = (window._lastRes && window._lastRes.availableExtClans) || [];
+      var clanCfg = extClans.find(function (c) { return c.clanTag === newClanTag; });
+      var validKeys = (clanCfg && clanCfg.options ? clanCfg.options : DEFAULT_OPTIONS).map(function (o) { return o.key; });
+      if (validKeys.indexOf(draftChoices[tag].choice) === -1) {
+        draftChoices[tag].choice = 'no';
+      }
+      if (tg && tg.HapticFeedback) tg.HapticFeedback.selectionChanged();
+      render(window._lastRes);
+    });
+
+    loadAccounts();
   </script>
 </body>
 
