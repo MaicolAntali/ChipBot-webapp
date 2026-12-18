@@ -140,7 +140,9 @@
     .mode-tabs {
       display: flex;
       gap: 6px;
-      padding: 10px 14px 0;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg);
       overflow-x: auto;
       white-space: nowrap;
     }
@@ -169,9 +171,16 @@
 
     /* Banners & Summary */
     .closed-banner {
-      background: var(--danger-dim); border-bottom: 1px solid var(--danger);
-      padding: 10px 16px; display: flex; align-items: center; gap: 8px;
-      font-size: 13px; color: var(--danger);
+      margin: 12px 14px 0;
+      background: var(--danger-dim);
+      border: 1px solid rgba(207, 34, 46, 0.35);
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      color: var(--danger);
     }
 
     .deadline-notice {
@@ -318,7 +327,44 @@
     .pill.sel-war, .pill.sel-cwl_comp { border-color: var(--blue) !important; background: var(--blue-dim) !important; color: var(--blue) !important; }
     .pill.sel-cwl_fwa { border-color: var(--purple) !important; background: var(--purple-dim) !important; color: var(--purple) !important; }
 
-    /* Batch Results & Owner Stats */
+    /* Batch Results, Autocomplete & Verified Player Bubbles */
+    .sugg-dropdown {
+      margin-top: 6px; border-radius: 12px; border: 1px solid var(--border);
+      background: var(--surface2); overflow: hidden; box-shadow: 0 6px 16px rgba(0, 0, 0, 0.14);
+    }
+    .sugg-item {
+      width: 100%; padding: 9px 12px; background: transparent; border: none;
+      border-bottom: 1px solid var(--border); color: var(--text); font-size: 13px;
+      font-weight: 500; text-align: left; display: flex; justify-content: space-between;
+      align-items: center; cursor: pointer;
+    }
+    .sugg-item:last-child { border-bottom: none; }
+    .sugg-item span:last-child { font-size: 10px; color: var(--muted); }
+
+    .bubble-list { display: flex; flex-direction: column; gap: 8px; }
+    .bubble-card {
+      border-radius: 16px; border: 1px solid var(--border); background: var(--surface);
+      padding: 12px; display: flex; align-items: center; gap: 10px;
+    }
+    .bubble-card.has-warn { border-color: var(--accent); }
+    .bubble-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .bubble-warn {
+      display: inline-block; margin-top: 6px; font-size: 11px; font-weight: 600;
+      padding: 2px 8px; border-radius: 999px; background: var(--accent-dim); color: var(--accent);
+    }
+    .trash-btn {
+      width: var(--target-size); height: var(--target-size); border-radius: 12px;
+      border: 1px solid rgba(207, 34, 46, 0.25); background: var(--danger-dim);
+      color: var(--danger); font-size: 16px; flex-shrink: 0; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .trash-btn:active { transform: scale(0.92); }
+    .empty-bubbles {
+      border-radius: 16px; border: 1px dashed var(--border); padding: 16px;
+      text-align: center; font-size: 12px; color: var(--muted); line-height: 1.5;
+    }
+
     .result-list { margin-top: 12px; display: flex; flex-direction: column; gap: 6px; }
     .result-item {
       padding: 8px 10px; border-radius: 10px; border: 1px solid var(--border);
@@ -433,13 +479,19 @@
         retry: '🔄 Riprova',
         switch_lang: 'Passa a Inglese',
         reg_title: '📝 Registra Giocatori (Admin)',
-        reg_desc: 'Inserisci lo username Telegram del giocatore e la lista dei suoi #TAG (uno per riga o separati da spazi/virgole).',
-        reg_user_lbl: 'Username Telegram',
-        reg_user_ph: '@username',
-        reg_tags_lbl: 'Lista Tag CoC',
-        reg_tags_ph: '#TAG1\n#TAG2\n#TAG3',
-        reg_submit: '🚀 Registra Tag',
+        reg_step1: '1. Username Telegram',
+        reg_user_ph: 'Scrivi @username o scegli dalla lista...',
+        reg_step2: '2. Verifica e aggiungi #TAG',
+        reg_tag_ph: '#TAG (es. #LVQLCVVC0)',
+        reg_check: '🔍 Verifica',
+        reg_checking: '⏳...',
+        reg_bubbles_lbl: 'Account pronti',
+        reg_already_linked: function (u) { return '⚠️ Già collegato a @' + u; },
+        reg_submit_count: function (n) { return '🚀 Registra ' + n + ' account'; },
         reg_submitting: '⏳ Registrazione...',
+        reg_no_bubbles: 'Verifica almeno un #TAG qui sopra per vedere nome villaggio e TH prima di registrare.',
+        reg_dup_bubble: '⚠️ Tag già aggiunto alla lista',
+        reg_saved_toast: function (n, u) { return '✅ Registrati ' + n + ' account per @' + u + '!'; },
         reg_forbidden: 'Solo gli admin dei clan possono usare questa sezione.',
         owner_title: '👑 Pannello Owner CWL',
         owner_rows_lbl: 'Iscrizioni attuali nel foglio',
@@ -490,14 +542,20 @@
         no_ext_clans: 'No clans currently available.',
         retry: '🔄 Retry',
         switch_lang: 'Switch to Italian',
-        reg_title: '📝 Batch Register Players (Admin)',
-        reg_desc: 'Enter the Telegram username and list all #TAGs for that player (one per line, space, or comma separated).',
-        reg_user_lbl: 'Telegram Username',
-        reg_user_ph: '@username',
-        reg_tags_lbl: 'CoC Tags List',
-        reg_tags_ph: '#TAG1\n#TAG2\n#TAG3',
-        reg_submit: '🚀 Register Tags',
+        reg_title: '📝 Register Players (Admin)',
+        reg_step1: '1. Telegram Username',
+        reg_user_ph: 'Type @username or pick from list...',
+        reg_step2: '2. Check & add #TAG',
+        reg_tag_ph: '#TAG (e.g. #LVQLCVVC0)',
+        reg_check: '🔍 Check',
+        reg_checking: '⏳...',
+        reg_bubbles_lbl: 'Verified accounts',
+        reg_already_linked: function (u) { return '⚠️ Already linked to @' + u; },
+        reg_submit_count: function (n) { return '🚀 Register ' + n + ' account' + (n === 1 ? '' : 's'); },
         reg_submitting: '⏳ Registering...',
+        reg_no_bubbles: 'Check at least one #TAG above to preview village name and TH before registering.',
+        reg_dup_bubble: '⚠️ Tag already added to list',
+        reg_saved_toast: function (n, u) { return '✅ Registered ' + n + ' account(s) for @' + u + '!'; },
         reg_forbidden: 'Only clan admins can access batch registration.',
         owner_title: '👑 Owner CWL Panel',
         owner_rows_lbl: 'Current rows in CwlChoices',
@@ -518,7 +576,10 @@
     var showAddBox = false;
     var addTagDraft = '';
     var regUserDraft = '';
-    var regTagsDraft = '';
+    var regTagInputDraft = '';
+    var verifiedBubbles = [];
+    var showRegSuggestions = false;
+    var isCheckingTag = false;
     var regResults = [];
     var ownerDeadlineDraft = '';
     var confirmResetPending = false;
@@ -724,40 +785,95 @@
       '</div></div>';
     }
 
+    function buildSuggDropdownHtml(res) {
+      if (!showRegSuggestions || !res || !Array.isArray(res.knownUsernames)) return '';
+      var q = regUserDraft.trim().replace(/^@/, '').toLowerCase();
+      var matches = res.knownUsernames.filter(function (u) {
+        return !q || u.toLowerCase().indexOf(q) > -1;
+      }).slice(0, 5);
+      if (matches.length === 0) return '';
+      return '<div class="sugg-dropdown">' + matches.map(function (u) {
+        return '<button type="button" class="sugg-item" data-action="pick-username" data-user="' + esc(u) + '">' +
+          '<span>@' + esc(u) + '</span><span>tap</span></button>';
+      }).join('') + '</div>';
+    }
+
+    function updateSuggestionsSlot() {
+      var slot = document.getElementById('suggSlot');
+      if (slot && window._lastRes) {
+        slot.innerHTML = buildSuggDropdownHtml(window._lastRes);
+      }
+    }
+
+    function syncRegisterSubmitBtn() {
+      var btn = document.getElementById('regConfirmBtn');
+      if (!btn) return;
+      var validCount = verifiedBubbles.filter(function (b) { return !b.linkedTo; }).length;
+      var cleanUser = regUserDraft.trim().replace(/^@/, '');
+      btn.disabled = isBusyAction || !cleanUser || validCount === 0;
+    }
+
     function renderRegisterTab(res) {
       if (!res.isAdmin && !res.isOwner) {
         return '<div class="state"><div class="state-icon">⛔</div><div class="state-title">' + T('reg_forbidden') + '</div></div>';
       }
 
-      var parsedCount = regTagsDraft.trim() ? regTagsDraft.trim().split(/[\s,;]+/).filter(Boolean).length : 0;
+      var validCount = verifiedBubbles.filter(function (b) { return !b.linkedTo; }).length;
+      var cleanUser = regUserDraft.trim().replace(/^@/, '');
+      var canSubmit = Boolean(!isBusyAction && cleanUser && validCount > 0);
+
+      var bubblesHtml = verifiedBubbles.length === 0
+        ? '<div class="empty-bubbles">' + T('reg_no_bubbles') + '</div>'
+        : '<div class="section-head" style="margin-top:2px;"><div class="section-label">' + T('reg_bubbles_lbl') + ' (' + verifiedBubbles.length + ')</div></div>' +
+          '<div class="bubble-list">' + verifiedBubbles.map(function (b) {
+            return '<div class="bubble-card' + (b.linkedTo ? ' has-warn' : '') + '">' +
+              '<div class="th"><span>TH</span><span>' + esc(b.thLevel) + '</span></div>' +
+              '<div class="account-meta">' +
+                '<div class="account-title-line">' +
+                  '<span class="account-name">' + esc(b.playerName) + '</span>' +
+                  '<span class="account-tag" style="margin-top:0;">' + esc(b.tag) + '</span>' +
+                '</div>' +
+                '<div class="bubble-sub">' + esc(b.clanEmoji || '🛡️') + ' ' + esc(b.clanName || 'No Clan') + (b.role ? ' · ' + esc(b.role) : '') + '</div>' +
+                (b.linkedTo ? '<div class="bubble-warn">' + T('reg_already_linked', b.linkedTo) + '</div>' : '') +
+              '</div>' +
+              '<button type="button" class="trash-btn" data-action="remove-bubble" data-tag="' + esc(b.tag) + '" aria-label="Remove ' + esc(b.playerName) + '">🗑️</button>' +
+            '</div>';
+          }).join('') + '</div>';
+
       var resultsHtml = '';
       if (regResults.length > 0) {
-        resultsHtml = '<div class="result-list">' + regResults.map(function (r) {
-          return '<div class="result-item ' + (r.ok ? 'is-ok' : 'is-err') + '">' +
-            '<span>' + (r.ok ? '✅ ' + esc(r.playerName) + ' (TH' + esc(r.thLevel) + ')' : '❌ ' + esc(r.error)) + '</span>' +
-            '<code>' + esc(r.tag) + '</code>' +
-          '</div>';
-        }).join('') + '</div>';
+        resultsHtml = '<div class="card"><div class="card-pad" style="padding-top:10px;padding-bottom:10px;">' +
+          '<div class="result-list" style="margin-top:0;">' + regResults.map(function (r) {
+            return '<div class="result-item ' + (r.ok ? 'is-ok' : 'is-err') + '">' +
+              '<span>' + (r.ok ? '✅ ' + esc(r.playerName) + ' (TH' + esc(r.thLevel) + ')' : '❌ ' + esc(r.error)) + '</span>' +
+              '<code>' + esc(r.tag) + '</code>' +
+            '</div>';
+          }).join('') + '</div></div></div>';
       }
+
+      var saveBar =
+        '<div class="save-bar">' +
+          '<button type="button" id="regConfirmBtn" class="save-btn" data-action="submit-admin-reg"' + (canSubmit ? '' : ' disabled') + '>' +
+            (isBusyAction ? T('reg_submitting') : T('reg_submit_count', validCount)) +
+          '</button>' +
+        '</div>';
 
       return '<div class="section">' +
         '<div class="card"><div class="card-pad">' +
-          '<div style="font-size:15px;font-weight:700;">' + T('reg_title') + '</div>' +
-          '<div style="font-size:12px;color:var(--muted);margin-top:4px;line-height:1.45;">' + T('reg_desc') + '</div>' +
-          '<label class="field-label">' +
-            '<span class="field-label-txt">' + T('reg_user_lbl') + '</span>' +
-            '<input type="text" id="regUserInput" class="text-input" placeholder="' + esc(T('reg_user_ph')) + '" value="' + esc(regUserDraft) + '" autocapitalize="none" autocomplete="off">' +
-          '</label>' +
-          '<label class="field-label">' +
-            '<span class="field-label-txt">' + T('reg_tags_lbl') + ' (' + parsedCount + ')</span>' +
-            '<textarea id="regTagsInput" class="text-area" placeholder="' + esc(T('reg_tags_ph')) + '">' + esc(regTagsDraft) + '</textarea>' +
-          '</label>' +
-          '<button type="button" class="btn-primary btn-full" data-action="submit-admin-reg"' + (isBusyAction ? ' disabled' : '') + '>' +
-            (isBusyAction ? T('reg_submitting') : T('reg_submit')) +
-          '</button>' +
-          resultsHtml +
+          '<div style="font-size:13px;font-weight:700;margin-bottom:6px;">' + T('reg_step1') + '</div>' +
+          '<input type="text" id="regUserInput" class="text-input" placeholder="' + esc(T('reg_user_ph')) + '" value="' + esc(regUserDraft) + '" autocapitalize="none" autocomplete="off">' +
+          '<div id="suggSlot">' + buildSuggDropdownHtml(res) + '</div>' +
         '</div></div>' +
-      '</div>';
+        '<div class="card"><div class="card-pad">' +
+          '<div style="font-size:13px;font-weight:700;margin-bottom:2px;">' + T('reg_step2') + '</div>' +
+          '<div class="inline-form">' +
+            '<input type="text" id="regTagInput" class="text-input" style="font-family:monospace;text-transform:uppercase;" placeholder="' + esc(T('reg_tag_ph')) + '" value="' + esc(regTagInputDraft) + '" autocapitalize="characters" autocomplete="off">' +
+            '<button type="button" class="btn-primary" data-action="check-reg-tag"' + (isCheckingTag ? ' disabled' : '') + '>' + (isCheckingTag ? T('reg_checking') : T('reg_check')) + '</button>' +
+          '</div>' +
+        '</div></div>' +
+        bubblesHtml +
+        resultsHtml +
+      '</div>' + saveBar;
     }
 
     function renderOwnerTab(res) {
@@ -1034,19 +1150,56 @@
         });
     }
 
+    function checkRegTag() {
+      var tEl = document.getElementById('regTagInput');
+      var raw = (tEl ? tEl.value : regTagInputDraft).trim().toUpperCase();
+      regTagInputDraft = raw;
+      if (!raw || isCheckingTag) return;
+
+      var norm = raw.startsWith('#') ? raw : '#' + raw;
+      if (verifiedBubbles.some(function (b) { return b.tag === norm; })) {
+        toast(T('reg_dup_bubble'), 'err');
+        return;
+      }
+
+      isCheckingTag = true;
+      render(window._lastRes);
+
+      fetch(GAS_URL + '?action=lookupPlayer&initData=' + encodeURIComponent(initData) + '&tag=' + encodeURIComponent(norm))
+        .then(function (r) { return r.json(); })
+        .then(function (res) {
+          isCheckingTag = false;
+          if (res.ok && res.player) {
+            if (!verifiedBubbles.some(function (b) { return b.tag === res.player.tag; })) {
+              verifiedBubbles.push(res.player);
+            }
+            regTagInputDraft = '';
+            if (tg && tg.HapticFeedback) tg.HapticFeedback.selectionChanged();
+          } else {
+            toast(res.error || T('save_failed'), 'err');
+          }
+          render(window._lastRes);
+        })
+        .catch(function (e) {
+          isCheckingTag = false;
+          render(window._lastRes);
+          toast(T('network_error') + ': ' + e.message, 'err');
+        });
+    }
+
     function submitAdminReg() {
       var uEl = document.getElementById('regUserInput');
-      var tEl = document.getElementById('regTagsInput');
       regUserDraft = uEl ? uEl.value.trim() : regUserDraft;
-      regTagsDraft = tEl ? tEl.value : regTagsDraft;
-      if (!regUserDraft || !regTagsDraft.trim() || isBusyAction) return;
+      var cleanUser = regUserDraft.replace(/^@/, '');
+      var validTags = verifiedBubbles.filter(function (b) { return !b.linkedTo; }).map(function (b) { return b.tag; });
+      if (!cleanUser || validTags.length === 0 || isBusyAction) return;
 
       isBusyAction = true;
       render(window._lastRes);
 
       var url = GAS_URL + '?action=adminRegisterPlayers&initData=' + encodeURIComponent(initData) +
-        '&targetUsername=' + encodeURIComponent(regUserDraft) +
-        '&tags=' + encodeURIComponent(regTagsDraft);
+        '&targetUsername=' + encodeURIComponent(cleanUser) +
+        '&tags=' + encodeURIComponent(JSON.stringify(validTags));
 
       fetch(url)
         .then(function (r) { return r.json(); })
@@ -1054,9 +1207,16 @@
           isBusyAction = false;
           if (res.ok) {
             regResults = res.results || [];
-            if (regResults.every(function (x) { return x.ok; })) regTagsDraft = '';
+            var okTags = {};
+            var okCount = 0;
+            regResults.forEach(function (x) {
+              if (x.ok) { okTags[x.tag] = true; okCount++; }
+            });
+            verifiedBubbles = verifiedBubbles.filter(function (b) { return !okTags[b.tag]; });
             if (tg && tg.HapticFeedback) tg.HapticFeedback.notificationOccurred('success');
-            loadAccounts(true);
+            loadAccounts(true, function () {
+              if (okCount > 0) toast(T('reg_saved_toast', okCount, cleanUser), 'ok');
+            });
           } else {
             render(window._lastRes);
             toast(res.error || T('save_failed'), 'err');
@@ -1158,15 +1318,72 @@
     var rootEl = document.getElementById('root');
     rootEl.addEventListener('input', function (e) {
       if (e.target.id === 'selfAddTagInput') addTagDraft = e.target.value;
-      if (e.target.id === 'regUserInput') regUserDraft = e.target.value;
-      if (e.target.id === 'regTagsInput') regTagsDraft = e.target.value;
+      if (e.target.id === 'regUserInput') {
+        regUserDraft = e.target.value;
+        showRegSuggestions = true;
+        updateSuggestionsSlot();
+        syncRegisterSubmitBtn();
+      }
+      if (e.target.id === 'regTagInput') regTagInputDraft = e.target.value;
       if (e.target.id === 'ownerDeadlineInput') ownerDeadlineDraft = e.target.value;
+    });
+
+    rootEl.addEventListener('focusin', function (e) {
+      if (e.target.id === 'regUserInput') {
+        showRegSuggestions = true;
+        updateSuggestionsSlot();
+      }
+    });
+
+    rootEl.addEventListener('focusout', function (e) {
+      if (e.target.id === 'regUserInput') {
+        setTimeout(function () {
+          showRegSuggestions = false;
+          updateSuggestionsSlot();
+        }, 150);
+      }
+    });
+
+    rootEl.addEventListener('keydown', function (e) {
+      if (e.key !== 'Enter') return;
+      if (e.target.id === 'regTagInput') {
+        e.preventDefault();
+        checkRegTag();
+      } else if (e.target.id === 'selfAddTagInput') {
+        e.preventDefault();
+        submitSelfAdd();
+      }
+    });
+
+    rootEl.addEventListener('mousedown', function (e) {
+      var sugg = e.target.closest('button[data-action="pick-username"]');
+      if (sugg) {
+        e.preventDefault();
+        regUserDraft = '@' + (sugg.getAttribute('data-user') || '');
+        showRegSuggestions = false;
+        render(window._lastRes);
+      }
     });
 
     rootEl.addEventListener('click', function (e) {
       var btn = e.target.closest('button[data-action]');
       if (!btn) return;
       var action = btn.getAttribute('data-action');
+
+      if (action === 'pick-username') {
+        regUserDraft = '@' + (btn.getAttribute('data-user') || '');
+        showRegSuggestions = false;
+        render(window._lastRes);
+        return;
+      }
+      if (action === 'check-reg-tag') { checkRegTag(); return; }
+      if (action === 'remove-bubble') {
+        var rmTag = btn.getAttribute('data-tag');
+        verifiedBubbles = verifiedBubbles.filter(function (b) { return b.tag !== rmTag; });
+        if (tg && tg.HapticFeedback) tg.HapticFeedback.selectionChanged();
+        render(window._lastRes);
+        return;
+      }
 
       if (action === 'toggle-lang') {
         lang = lang === 'it' ? 'en' : 'it';
