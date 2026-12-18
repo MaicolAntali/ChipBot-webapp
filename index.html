@@ -87,21 +87,13 @@
       --shimmer-b: #f1f4f9;
     }
 
-    :root[data-theme="dark"] {
-      color-scheme: dark;
-    }
+    :root[data-theme="dark"] { color-scheme: dark; }
 
     @media (pointer: coarse) {
-      :root {
-        --target-size: 44px;
-      }
+      :root { --target-size: 44px; }
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       background: var(--bg);
@@ -112,11 +104,9 @@
       padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
     }
 
-    h1, h2, h3 {
-      text-wrap: balance;
-    }
+    h1, h2, h3 { text-wrap: balance; }
 
-    /* Sticky Header */
+    /* Sticky Header & Tabs */
     .header {
       background: var(--surface2);
       border-bottom: 1px solid var(--border);
@@ -130,478 +120,251 @@
       gap: 8px;
     }
 
-    .header h1 {
-      font-size: 16px;
-      font-weight: 700;
-      color: var(--accent);
-      flex: 1;
-      min-width: 0;
-    }
+    .header h1 { font-size: 16px; font-weight: 700; color: var(--accent); flex: 1; min-width: 0; }
 
     .user-badge {
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--accent);
-      background: var(--accent-dim);
-      border: 1px solid rgba(240, 165, 0, 0.28);
-      border-radius: 999px;
-      padding: 4px 10px;
-      max-width: 140px;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
+      font-size: 12px; font-weight: 600; color: var(--accent);
+      background: var(--accent-dim); border: 1px solid rgba(240, 165, 0, 0.28);
+      border-radius: 999px; padding: 4px 10px; max-width: 140px;
+      overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
     }
 
     .lang-btn {
-      min-width: var(--target-size);
-      min-height: var(--target-size);
-      background: transparent;
-      border: 1px solid transparent;
-      border-radius: 10px;
-      font-size: 18px;
+      min-width: var(--target-size); min-height: var(--target-size);
+      background: transparent; border: 1px solid transparent; border-radius: 10px;
+      font-size: 18px; cursor: pointer; display: inline-flex; align-items: center;
+      justify-content: center; -webkit-tap-highlight-color: transparent;
+    }
+    .lang-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+    .mode-tabs {
+      display: flex;
+      gap: 6px;
+      padding: 10px 14px 0;
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+
+    .tab-btn {
+      min-height: 36px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      justify-content: center;
-      transition: opacity 0.15s ease, background-color 0.15s ease;
+      gap: 5px;
       -webkit-tap-highlight-color: transparent;
     }
 
-    .lang-btn:active { opacity: 0.7; }
-    .lang-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .tab-btn.is-active {
+      background: var(--accent-dim);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
 
-    /* Banners */
+    /* Banners & Summary */
     .closed-banner {
-      background: var(--danger-dim);
-      border-bottom: 1px solid var(--danger);
-      padding: 10px 16px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 13px;
-      color: var(--danger);
+      background: var(--danger-dim); border-bottom: 1px solid var(--danger);
+      padding: 10px 16px; display: flex; align-items: center; gap: 8px;
+      font-size: 13px; color: var(--danger);
     }
 
     .deadline-notice {
-      margin: 12px 14px 0;
-      background: var(--accent-dim);
-      border: 1px solid rgba(240, 165, 0, 0.28);
-      border-radius: 12px;
-      padding: 9px 12px;
-      font-size: 12px;
-      color: var(--accent);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
+      margin: 12px 14px 0; background: var(--accent-dim);
+      border: 1px solid rgba(240, 165, 0, 0.28); border-radius: 12px;
+      padding: 9px 12px; font-size: 12px; color: var(--accent);
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
     }
 
     .countdown-badge {
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-weight: 700;
-      font-variant-numeric: tabular-nums;
+      font-weight: 700; font-variant-numeric: tabular-nums;
     }
 
-    /* Live Summary Strip */
     .summary-grid {
-      margin: 12px 14px 0;
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 8px;
+      margin: 12px 14px 0; display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px;
     }
 
     .summary-tile {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 8px 6px;
-      text-align: center;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; padding: 8px 6px; text-align: center;
     }
-
-    .summary-val {
-      font-size: 17px;
-      font-weight: 700;
-      font-variant-numeric: tabular-nums;
-      line-height: 1.2;
-    }
-
+    .summary-val { font-size: 17px; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.2; }
     .summary-val.is-playing { color: var(--green); }
     .summary-val.is-no { color: var(--danger); }
+    .summary-lbl { font-size: 11px; color: var(--muted); margin-top: 2px; }
 
-    .summary-lbl {
-      font-size: 11px;
-      color: var(--muted);
-      margin-top: 2px;
+    /* Sections, Cards & Inputs */
+    .section { padding: 14px 14px 0; }
+    .section-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      margin-bottom: 10px; padding: 0 2px;
     }
-
-    /* Sections & Clan Cards */
-    .section {
-      padding: 14px 14px 0;
-    }
-
     .section-label {
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.7px;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin-bottom: 10px;
-      padding: 0 2px;
+      font-size: 11px; font-weight: 700; letter-spacing: 0.7px;
+      text-transform: uppercase; color: var(--muted);
     }
+
+    .card {
+      margin-bottom: 12px; border: 1px solid var(--border);
+      border-radius: 14px; overflow: hidden; background: var(--surface);
+    }
+    .card-pad { padding: 14px; }
 
     .clan-block {
-      margin-bottom: 12px;
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      overflow: hidden;
-      background: var(--surface);
+      margin-bottom: 12px; border: 1px solid var(--border);
+      border-radius: 14px; overflow: hidden; background: var(--surface);
     }
 
     .clan-header {
-      background: var(--surface2);
-      padding: 10px 14px;
-      font-size: 13px;
-      font-weight: 700;
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
+      background: var(--surface2); padding: 10px 14px; font-size: 13px; font-weight: 700;
+      border-bottom: 1px solid var(--border); display: flex; align-items: center;
+      justify-content: space-between; gap: 8px;
     }
 
-    .clan-count {
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--muted);
+    .signup-pill {
+      font-size: 11px; font-weight: 600; padding: 3px 9px; border-radius: 999px;
+      background: var(--cyan-dim); color: var(--cyan); white-space: nowrap;
       font-variant-numeric: tabular-nums;
     }
 
     .bulk-row {
-      background: var(--bg);
-      padding: 8px 14px;
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 6px;
-      font-size: 11px;
-      color: var(--muted);
+      background: var(--bg); padding: 8px 14px; border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; flex-wrap: wrap; gap: 6px; font-size: 11px; color: var(--muted);
     }
 
     .bulk-btn {
-      min-height: 30px;
-      padding: 4px 10px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      font-size: 11px;
-      font-weight: 600;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      -webkit-tap-highlight-color: transparent;
+      min-height: 30px; padding: 4px 10px; border-radius: 999px;
+      border: 1px solid var(--border); background: var(--surface); color: var(--text);
+      font-size: 11px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 4px;
     }
-
-    .bulk-btn:active { transform: scale(0.95); }
-    .bulk-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
     /* Account Rows */
-    .account-row {
-      background: var(--surface);
-      padding: 12px 14px;
-      border-bottom: 1px solid var(--border);
-    }
-
+    .account-row { background: var(--surface); padding: 12px 14px; border-bottom: 1px solid var(--border); }
     .account-row:last-child { border-bottom: none; }
-
-    .account-top {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
+    .account-top { display: flex; align-items: center; gap: 10px; }
 
     .th {
-      width: 40px;
-      height: 40px;
-      border-radius: 10px;
-      background: var(--surface2);
-      border: 1px solid var(--border);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
+      width: 40px; height: 40px; border-radius: 10px; background: var(--surface2);
+      border: 1px solid var(--border); display: flex; flex-direction: column;
+      align-items: center; justify-content: center; flex-shrink: 0;
     }
+    .th span:first-child { font-size: 9px; color: var(--muted); line-height: 1; }
+    .th span:last-child { font-size: 15px; font-weight: 700; color: var(--accent); line-height: 1.1; font-variant-numeric: tabular-nums; }
 
-    .th span:first-child {
-      font-size: 9px;
-      color: var(--muted);
-      line-height: 1;
-    }
-
-    .th span:last-child {
-      font-size: 15px;
-      font-weight: 700;
-      color: var(--accent);
-      line-height: 1.1;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .account-meta {
-      flex: 1;
-      min-width: 0;
-    }
-
-    .account-title-line {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-
-    .account-name {
-      font-size: 14px;
-      font-weight: 600;
-    }
-
+    .account-meta { flex: 1; min-width: 0; }
+    .account-title-line { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .account-name { font-size: 14px; font-weight: 600; }
     .mod-badge {
-      font-size: 10px;
-      font-weight: 700;
-      padding: 2px 7px;
-      border-radius: 999px;
-      background: var(--accent-dim);
-      color: var(--accent);
-      white-space: nowrap;
+      font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 999px;
+      background: var(--accent-dim); color: var(--accent); white-space: nowrap;
     }
+    .account-tag { font-size: 11px; color: var(--muted); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; margin-top: 2px; overflow-wrap: anywhere; }
 
-    .account-tag {
-      font-size: 11px;
-      color: var(--muted);
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      margin-top: 2px;
-      overflow-wrap: anywhere;
+    .field-label { display: block; margin-top: 10px; }
+    .field-label-txt { display: block; font-size: 11px; font-weight: 600; color: var(--muted); margin-bottom: 5px; }
+
+    .text-input, .text-area, .ext-clan-select {
+      width: 100%; background: var(--surface2); color: var(--text);
+      border: 1px solid var(--border); border-radius: 10px;
+      padding: 10px 12px; font-size: 14px; font-family: inherit;
     }
+    .text-input, .ext-clan-select { min-height: var(--target-size); }
+    .text-area { min-height: 92px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; resize: vertical; }
+    .text-input:focus-visible, .text-area:focus-visible, .ext-clan-select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-    /* External Clan Select */
-    .ext-label {
-      display: block;
-      margin-top: 10px;
+    .inline-form { display: flex; gap: 8px; align-items: center; margin-top: 8px; }
+    .inline-form .text-input { flex: 1; min-width: 0; }
+
+    .btn-primary, .btn-secondary, .btn-danger {
+      min-height: var(--target-size); padding: 10px 14px; border-radius: 10px;
+      border: 1px solid transparent; font-size: 13px; font-weight: 700; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      -webkit-tap-highlight-color: transparent;
     }
+    .btn-primary { background: var(--accent); color: var(--accent-text); }
+    .btn-secondary { background: var(--surface2); color: var(--text); border-color: var(--border); }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-danger-outline { background: var(--danger-dim); color: var(--danger); border-color: var(--danger); }
+    .btn-full { width: 100%; margin-top: 10px; }
+    .btn-sm { min-height: 32px; padding: 4px 10px; font-size: 12px; border-radius: 999px; }
+    button:disabled { opacity: 0.55; cursor: not-allowed; }
 
-    .ext-label-txt {
-      display: block;
-      font-size: 11px;
-      color: var(--muted);
-      margin-bottom: 4px;
-    }
-
-    .ext-clan-select {
-      min-height: var(--target-size);
-      width: 100%;
-      background: var(--surface2);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 8px 12px;
-      font-size: 13px;
-      font-weight: 500;
-    }
-
-    .ext-clan-select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-    .ext-clan-select:disabled { opacity: 0.55; }
-
-    /* Option Pills */
-    .pills {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-      margin-top: 10px;
-    }
-
+    /* Pills */
+    .pills { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
     .pill {
-      min-height: var(--target-size);
-      min-width: var(--target-size);
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 500;
-      border: 1.5px solid var(--border);
-      background: transparent;
-      color: var(--muted);
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 5px;
+      min-height: var(--target-size); min-width: var(--target-size); padding: 6px 12px;
+      border-radius: 999px; font-size: 13px; font-weight: 500;
+      border: 1.5px solid var(--border); background: transparent; color: var(--muted);
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 5px;
       transition: transform 0.12s ease, background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
       -webkit-tap-highlight-color: transparent;
     }
-
     .pill:active { transform: scale(0.95); }
     .pill:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-    .pill:disabled { cursor: default; opacity: 0.55; transform: none; }
+    .pill:disabled { transform: none; }
 
-    .pill.sel-default {
-      border-color: var(--accent) !important;
-      background: var(--accent-dim) !important;
-      color: var(--accent) !important;
-      font-weight: 600;
-      opacity: 1 !important;
-    }
+    .pill.sel-default { border-color: var(--accent) !important; background: var(--accent-dim) !important; color: var(--accent) !important; font-weight: 600; opacity: 1 !important; }
+    .pill.sel-no { border-color: var(--danger) !important; background: var(--danger-dim) !important; color: var(--danger) !important; }
+    .pill.sel-cwl_in_clan { border-color: var(--cyan) !important; background: var(--cyan-dim) !important; color: var(--cyan) !important; }
+    .pill.sel-farming { border-color: var(--green) !important; background: var(--green-dim) !important; color: var(--green) !important; }
+    .pill.sel-cwl, .pill.sel-lazy { border-color: var(--accent) !important; background: var(--accent-dim) !important; color: var(--accent) !important; }
+    .pill.sel-war, .pill.sel-cwl_comp { border-color: var(--blue) !important; background: var(--blue-dim) !important; color: var(--blue) !important; }
+    .pill.sel-cwl_fwa { border-color: var(--purple) !important; background: var(--purple-dim) !important; color: var(--purple) !important; }
 
-    .pill.sel-no {
-      border-color: var(--danger) !important;
-      background: var(--danger-dim) !important;
-      color: var(--danger) !important;
+    /* Batch Results & Owner Stats */
+    .result-list { margin-top: 12px; display: flex; flex-direction: column; gap: 6px; }
+    .result-item {
+      padding: 8px 10px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--bg); font-size: 12px; display: flex; justify-content: space-between; gap: 8px;
     }
-
-    .pill.sel-cwl_in_clan {
-      border-color: var(--cyan) !important;
-      background: var(--cyan-dim) !important;
-      color: var(--cyan) !important;
-    }
-
-    .pill.sel-farming {
-      border-color: var(--green) !important;
-      background: var(--green-dim) !important;
-      color: var(--green) !important;
-    }
-
-    .pill.sel-cwl,
-    .pill.sel-lazy {
-      border-color: var(--accent) !important;
-      background: var(--accent-dim) !important;
-      color: var(--accent) !important;
-    }
-
-    .pill.sel-war,
-    .pill.sel-cwl_comp {
-      border-color: var(--blue) !important;
-      background: var(--blue-dim) !important;
-      color: var(--blue) !important;
-    }
-
-    .pill.sel-cwl_fwa {
-      border-color: var(--purple) !important;
-      background: var(--purple-dim) !important;
-      color: var(--purple) !important;
-    }
+    .result-item.is-ok { border-color: rgba(63, 185, 80, 0.35); color: var(--green); }
+    .result-item.is-err { border-color: rgba(248, 81, 73, 0.35); color: var(--danger); }
 
     /* Sticky Bottom Save Bar */
     .save-bar {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      z-index: 20;
-      background: var(--bg);
-      border-top: 1px solid var(--border);
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 20;
+      background: var(--bg); border-top: 1px solid var(--border);
       padding: 10px max(14px, env(safe-area-inset-right, 0px)) max(12px, env(safe-area-inset-bottom, 0px)) max(14px, env(safe-area-inset-left, 0px));
     }
-
-    .guard-note {
-      font-size: 11px;
-      color: var(--muted);
-      text-align: center;
-      margin-bottom: 6px;
-    }
-
+    .guard-note { font-size: 11px; color: var(--muted); text-align: center; margin-bottom: 6px; }
     .save-btn {
-      width: 100%;
-      min-height: 46px;
-      padding: 12px 16px;
-      border-radius: 12px;
-      border: none;
-      background: var(--accent);
-      color: var(--accent-text);
-      font-size: 14px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: opacity 0.15s ease;
+      width: 100%; min-height: 46px; padding: 12px 16px; border-radius: 12px; border: none;
+      background: var(--accent); color: var(--accent-text); font-size: 14px; font-weight: 700; cursor: pointer;
     }
+    .save-btn:disabled { background: var(--surface2); color: var(--muted); cursor: not-allowed; }
 
-    .save-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-    .save-btn:disabled {
-      background: var(--surface2);
-      color: var(--muted);
-      cursor: not-allowed;
-    }
-
-    /* Empty / Error / Loading Skeleton States */
+    /* States & Skeleton */
     .state {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      min-height: 60vh;
-      gap: 10px;
-      text-align: center;
-      padding: 24px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      min-height: 55vh; gap: 10px; text-align: center; padding: 24px;
     }
-
     .state-icon { font-size: 38px; }
     .state-title { font-size: 16px; font-weight: 700; }
-    .state-desc { font-size: 13px; color: var(--muted); max-width: 280px; line-height: 1.5; }
+    .state-desc { font-size: 13px; color: var(--muted); max-width: 290px; line-height: 1.5; }
 
-    .retry-btn {
-      margin-top: 6px;
-      min-height: 44px;
-      padding: 10px 18px;
-      border-radius: 12px;
-      border: none;
-      background: var(--accent);
-      color: var(--accent-text);
-      font-size: 14px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .skeleton-wrap {
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .skeleton-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 8px;
-    }
-
+    .skeleton-wrap { padding: 14px; display: flex; flex-direction: column; gap: 12px; }
+    .skeleton-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
     .skeleton-box {
       border-radius: 12px;
       background: linear-gradient(90deg, var(--shimmer-a) 25%, var(--shimmer-b) 50%, var(--shimmer-a) 75%);
-      background-size: 200% 100%;
-      animation: shimmer 1.3s infinite linear;
+      background-size: 200% 100%; animation: shimmer 1.3s infinite linear;
     }
+    @keyframes shimmer { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
 
-    @keyframes shimmer {
-      0% { background-position: -200% 0; }
-      100% { background-position: 200% 0; }
-    }
-
-    /* Toast */
     .toast {
-      position: fixed;
-      top: max(16px, env(safe-area-inset-top, 0px));
-      left: 50%;
-      transform: translateX(-50%) translateY(-80px);
-      background: var(--surface2);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 10px 18px;
-      font-size: 13px;
-      font-weight: 600;
-      white-space: nowrap;
-      transition: transform 0.25s ease;
-      z-index: 999;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+      position: fixed; top: max(16px, env(safe-area-inset-top, 0px)); left: 50%;
+      transform: translateX(-50%) translateY(-80px); background: var(--surface2);
+      border: 1px solid var(--border); border-radius: 999px; padding: 10px 18px;
+      font-size: 13px; font-weight: 600; white-space: nowrap; transition: transform 0.25s ease;
+      z-index: 999; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
     }
-
     .toast.show { transform: translateX(-50%) translateY(0); }
     .toast.ok { color: var(--green); border-color: var(--green); }
     .toast.err { color: var(--danger); border-color: var(--danger); }
@@ -617,40 +380,43 @@
     var GAS_URL = 'https://script.google.com/macros/s/AKfycbxSx61-r9jSjxAtCNm6sehzVwESXwKAGgkdMu7eLlsfIH2-jvfyv0-lORk0-5j76g/exec';
 
     var tg = window.Telegram && window.Telegram.WebApp;
-    if (tg) {
-      tg.ready();
-      tg.expand();
-    }
+    if (tg) { tg.ready(); tg.expand(); }
 
     var tgUser = tg && tg.initDataUnsafe && tg.initDataUnsafe.user ? tg.initDataUnsafe.user : null;
     var username = tgUser ? tgUser.username : null;
     var initData = tg ? (tg.initData || '') : '';
+    var startParam = (tg && tg.initDataUnsafe && tg.initDataUnsafe.start_param) || '';
+    var urlMode = new URLSearchParams(window.location.search).get('mode') || '';
 
     var DEFAULT_OPTIONS = [{ key: 'no', label: 'No' }];
     var OPTION_EMOJIS = {
-      no: '🙅',
-      cwl_in_clan: '🏹',
-      farming: '🚜',
-      lazy: '🥱',
-      cwl: '⚔️',
-      war: '💣',
-      cwl_comp: '💣',
-      cwl_fwa: '💎'
+      no: '🙅', cwl_in_clan: '🏹', farming: '🚜', lazy: '🥱',
+      cwl: '⚔️', war: '💣', cwl_comp: '💣', cwl_fwa: '💎'
     };
 
     var STRINGS = {
       it: {
-        title: '⚔️ Registrazione CWL',
+        title: '⚔️ CWL & Clan App',
+        tab_cwl: '⚔️ CWL',
+        tab_register: '📝 Registra',
+        tab_owner: '👑 Owner',
         your_accounts: 'I tuoi account',
-        no_accounts: 'Nessun account trovato',
-        no_accounts_desc: 'Chiedi a un admin di registrarti con /registra.',
+        add_account_btn: '+ Aggiungi account',
+        add_account_title: '➕ Collega un tuo account Clash of Clans',
+        add_account_hint: 'Inserisci il tag villaggio (es. #P88XX110) per collegarlo a @' + (username || 'user') + '.',
+        tag_placeholder: '#TAG (es. #9V8G29CUQ)',
+        add_submit: 'Aggiungi',
+        adding: 'Controllo...',
+        added_ok: '✅ Account collegato!',
+        no_accounts: 'Nessun account collegato',
+        no_accounts_desc: 'Inserisci il tuo #TAG qui sotto per collegare il tuo primo villaggio automaticamente.',
         save_clean: '✅ Tutto salvato',
         save_dirty: function (n) { return '💾 Salva ' + n + ' ' + (n === 1 ? 'modifica' : 'modifiche'); },
         saving: '⏳ Salvataggio...',
         saved: '✅ Scelte salvate!',
         save_failed: 'Salvataggio fallito',
         network_error: 'Errore di connessione',
-        network_error_desc: 'Impossibile raggiungere il server. Riprova tra un attimo.',
+        network_error_desc: 'Impossibile raggiungere il server. Riprova tra un istante.',
         not_telegram: 'Apri questa app da Telegram',
         closed_banner: 'Registrazioni chiuse · Scadenza:',
         deadline_label: 'Scadenza:',
@@ -659,18 +425,49 @@
         playing: 'Partecipano',
         not_playing: 'No',
         total: 'Totali',
+        signed_up_short: 'iscritti',
         set_all: 'Imposta tutti:',
         external_title: '🌍 Giocatori Senza Clan',
         target_clan: 'Clan di destinazione',
         no_ext_clans: 'Nessun clan disponibile al momento.',
         retry: '🔄 Riprova',
-        switch_lang: 'Passa a Inglese'
+        switch_lang: 'Passa a Inglese',
+        reg_title: '📝 Registra Giocatori (Admin)',
+        reg_desc: 'Inserisci lo username Telegram del giocatore e la lista dei suoi #TAG (uno per riga o separati da spazi/virgole).',
+        reg_user_lbl: 'Username Telegram',
+        reg_user_ph: '@username',
+        reg_tags_lbl: 'Lista Tag CoC',
+        reg_tags_ph: '#TAG1\n#TAG2\n#TAG3',
+        reg_submit: '🚀 Registra Tag',
+        reg_submitting: '⏳ Registrazione...',
+        reg_forbidden: 'Solo gli admin dei clan possono usare questa sezione.',
+        owner_title: '👑 Pannello Owner CWL',
+        owner_rows_lbl: 'Iscrizioni attuali nel foglio',
+        owner_deadline_lbl: 'Scadenza CWL (ora locale Roma)',
+        owner_save_deadline: '📅 Aggiorna Scadenza',
+        owner_reset_title: '🧹 Reset Mensile CWL',
+        owner_reset_desc: 'Svuota tutte le righe del foglio CwlChoices per iniziare una nuova stagione CWL. Opzionalmente imposta la nuova scadenza qui sopra prima di resettare.',
+        owner_reset_btn: '🧹 Reset Iscrizioni CWL',
+        owner_reset_confirm: '⚠️ Conferma Reset Definitivo',
+        owner_cancel: 'Annulla',
+        owner_deadline_ok: '✅ Scadenza aggiornata!',
+        owner_reset_ok: function (n) { return '✅ Azzerate ' + n + ' iscrizioni CWL!'; }
       },
       en: {
-        title: '⚔️ CWL Registration',
+        title: '⚔️ CWL & Clan App',
+        tab_cwl: '⚔️ CWL',
+        tab_register: '📝 Register',
+        tab_owner: '👑 Owner',
         your_accounts: 'Your Accounts',
-        no_accounts: 'No accounts found',
-        no_accounts_desc: 'Ask an admin to register you with /register.',
+        add_account_btn: '+ Add account',
+        add_account_title: '➕ Link your Clash of Clans account',
+        add_account_hint: 'Enter your village tag (e.g. #P88XX110) to link it to @' + (username || 'user') + '.',
+        tag_placeholder: '#TAG (e.g. #9V8G29CUQ)',
+        add_submit: 'Add',
+        adding: 'Checking...',
+        added_ok: '✅ Account linked!',
+        no_accounts: 'No linked accounts',
+        no_accounts_desc: 'Enter your #TAG below to automatically link your first Clash account.',
         save_clean: '✅ All saved',
         save_dirty: function (n) { return '💾 Save ' + n + ' ' + (n === 1 ? 'change' : 'changes'); },
         saving: '⏳ Saving...',
@@ -686,16 +483,47 @@
         playing: 'Playing',
         not_playing: 'No',
         total: 'Total',
+        signed_up_short: 'signed up',
         set_all: 'Set all:',
         external_title: '🌍 Clanless Players',
         target_clan: 'Target clan',
         no_ext_clans: 'No clans currently available.',
         retry: '🔄 Retry',
-        switch_lang: 'Switch to Italian'
+        switch_lang: 'Switch to Italian',
+        reg_title: '📝 Batch Register Players (Admin)',
+        reg_desc: 'Enter the Telegram username and list all #TAGs for that player (one per line, space, or comma separated).',
+        reg_user_lbl: 'Telegram Username',
+        reg_user_ph: '@username',
+        reg_tags_lbl: 'CoC Tags List',
+        reg_tags_ph: '#TAG1\n#TAG2\n#TAG3',
+        reg_submit: '🚀 Register Tags',
+        reg_submitting: '⏳ Registering...',
+        reg_forbidden: 'Only clan admins can access batch registration.',
+        owner_title: '👑 Owner CWL Panel',
+        owner_rows_lbl: 'Current rows in CwlChoices',
+        owner_deadline_lbl: 'CWL Deadline (Rome local time)',
+        owner_save_deadline: '📅 Update Deadline',
+        owner_reset_title: '🧹 Monthly CWL Reset',
+        owner_reset_desc: 'Clears all rows in the CwlChoices sheet for a fresh CWL month. Optionally set the new deadline above first.',
+        owner_reset_btn: '🧹 Reset CWL Sign-Ups',
+        owner_reset_confirm: '⚠️ Confirm Permanent Reset',
+        owner_cancel: 'Cancel',
+        owner_deadline_ok: '✅ Deadline updated!',
+        owner_reset_ok: function (n) { return '✅ Cleared ' + n + ' CWL rows!'; }
       }
     };
 
     var lang = (tgUser && tgUser.language_code && String(tgUser.language_code).toLowerCase().indexOf('en') === 0) ? 'en' : 'it';
+    var activeTab = (startParam === 'register' || urlMode === 'register') ? 'register' : 'cwl';
+    var showAddBox = false;
+    var addTagDraft = '';
+    var regUserDraft = '';
+    var regTagsDraft = '';
+    var regResults = [];
+    var ownerDeadlineDraft = '';
+    var confirmResetPending = false;
+    var isBusyAction = false;
+
     var baselineChoices = {};
     var draftChoices = {};
     var isClosed = false;
@@ -710,26 +538,22 @@
 
     function esc(s) {
       return String(s === null || s === undefined ? '' : s)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     }
 
     function applyTelegramTheme() {
       var scheme = (tg && tg.colorScheme)
         ? tg.colorScheme
         : (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
-
       document.documentElement.setAttribute('data-theme', scheme);
 
       if (tg && tg.themeParams) {
         var tp = tg.themeParams;
-        var rootStyle = document.documentElement.style;
-        if (tp.bg_color) rootStyle.setProperty('--bg', tp.bg_color);
-        if (tp.secondary_bg_color) rootStyle.setProperty('--surface', tp.secondary_bg_color);
-        if (tp.text_color) rootStyle.setProperty('--text', tp.text_color);
-        if (tp.hint_color) rootStyle.setProperty('--muted', tp.hint_color);
+        var rs = document.documentElement.style;
+        if (tp.bg_color) rs.setProperty('--bg', tp.bg_color);
+        if (tp.secondary_bg_color) rs.setProperty('--surface', tp.secondary_bg_color);
+        if (tp.text_color) rs.setProperty('--text', tp.text_color);
+        if (tp.hint_color) rs.setProperty('--muted', tp.hint_color);
       }
 
       if (tg) {
@@ -741,16 +565,10 @@
     applyTelegramTheme();
     if (tg && typeof tg.onEvent === 'function') {
       tg.onEvent('themeChanged', applyTelegramTheme);
-    } else if (window.matchMedia) {
-      var mql = window.matchMedia('(prefers-color-scheme: light)');
-      if (typeof mql.addEventListener === 'function') {
-        mql.addEventListener('change', applyTelegramTheme);
-      }
+    } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').addEventListener) {
+      window.matchMedia('(prefers-color-scheme: light)').addEventListener('change', applyTelegramTheme);
     }
 
-    /**
-     * Parses "dd-MM-yyyy HH:mm" interpreted in Europe/Rome timezone.
-     */
     function parseRomeDeadlineMs(str) {
       var m = String(str || '').match(/^(\d{2})-(\d{2})-(\d{4})\s+(\d{2}):(\d{2})$/);
       if (!m) return null;
@@ -762,10 +580,7 @@
 
       var approxUtc = Date.UTC(year, month - 1, day, hour, minute);
       try {
-        var fmt = new Intl.DateTimeFormat('en-US', {
-          timeZone: 'Europe/Rome',
-          timeZoneName: 'shortOffset'
-        });
+        var fmt = new Intl.DateTimeFormat('en-US', { timeZone: 'Europe/Rome', timeZoneName: 'shortOffset' });
         var parts = fmt.formatToParts(new Date(approxUtc));
         var tzPart = parts.find(function (p) { return p.type === 'timeZoneName'; });
         var offMatch = tzPart ? tzPart.value.match(/GMT([+-])(\d{1,2})(?::?(\d{2}))?/) : null;
@@ -773,12 +588,9 @@
           var sign = offMatch[1] === '-' ? -1 : 1;
           var oh = parseInt(offMatch[2], 10);
           var om = parseInt(offMatch[3] || '0', 10);
-          var offsetMs = sign * (oh * 60 + om) * 60000;
-          return approxUtc - offsetMs;
+          return approxUtc - sign * (oh * 60 + om) * 60000;
         }
-      } catch (e) {
-        // Fallback to local interpretation if Intl timeZoneName isn't supported
-      }
+      } catch (e) {}
       return new Date(year, month - 1, day, hour, minute).getTime();
     }
 
@@ -794,7 +606,8 @@
       return h + 'h ' + String(m).padStart(2, '0') + 'm ' + String(s).padStart(2, '0') + 's';
     }
 
-    function initChoicesFromResponse(res) {
+    function initChoicesFromResponse(res, preserveDrafts) {
+      var prevDrafts = preserveDrafts ? draftChoices : {};
       baselineChoices = {};
       draftChoices = {};
       var extClans = res.availableExtClans || [];
@@ -806,16 +619,23 @@
           var saved = p.savedChoice || 'no';
           var targetClan = isUnknown ? (p.savedTargetClan || defaultExt) : clan.clanTag;
           baselineChoices[p.tag] = { choice: saved, targetClan: targetClan };
-          draftChoices[p.tag] = { choice: saved, targetClan: targetClan };
+          if (preserveDrafts && prevDrafts[p.tag]) {
+            draftChoices[p.tag] = prevDrafts[p.tag];
+          } else {
+            draftChoices[p.tag] = { choice: saved, targetClan: targetClan };
+          }
         });
       });
+
+      if (!ownerDeadlineDraft && res.deadlineIso) {
+        ownerDeadlineDraft = String(res.deadlineIso).slice(0, 16);
+      }
     }
 
     function isAccountDirty(tag) {
       var b = baselineChoices[tag];
       var d = draftChoices[tag];
-      if (!b || !d) return false;
-      return b.choice !== d.choice || b.targetClan !== d.targetClan;
+      return Boolean(b && d && (b.choice !== d.choice || b.targetClan !== d.targetClan));
     }
 
     function getDirtyCount() {
@@ -825,7 +645,7 @@
     function syncClosingConfirmation() {
       if (!tg) return;
       try {
-        if (!isClosed && getDirtyCount() > 0) {
+        if (!isClosed && activeTab === 'cwl' && getDirtyCount() > 0) {
           if (typeof tg.enableClosingConfirmation === 'function') tg.enableClosingConfirmation();
         } else {
           if (typeof tg.disableClosingConfirmation === 'function') tg.disableClosingConfirmation();
@@ -839,25 +659,34 @@
       t.className = 'toast ' + (type || 'ok');
       setTimeout(function () { t.classList.add('show'); }, 10);
       clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(function () { t.classList.remove('show'); }, 2600);
+      window._toastTimer = setTimeout(function () { t.classList.remove('show'); }, 2700);
     }
 
     function setRoot(html) {
       document.getElementById('root').innerHTML = html;
     }
 
-    function buildHeader() {
+    function buildHeader(res) {
+      var tabsHtml = '';
+      if (res && (res.isAdmin || res.isOwner || activeTab === 'register')) {
+        tabsHtml = '<nav class="mode-tabs" aria-label="App sections">' +
+          '<button type="button" class="tab-btn' + (activeTab === 'cwl' ? ' is-active' : '') + '" data-action="tab" data-tab="cwl">' + T('tab_cwl') + '</button>' +
+          ((res.isAdmin || res.isOwner) ? '<button type="button" class="tab-btn' + (activeTab === 'register' ? ' is-active' : '') + '" data-action="tab" data-tab="register">' + T('tab_register') + '</button>' : '') +
+          (res.isOwner ? '<button type="button" class="tab-btn' + (activeTab === 'owner' ? ' is-active' : '') + '" data-action="tab" data-tab="owner">' + T('tab_owner') + '</button>' : '') +
+        '</nav>';
+      }
+
       return '<header class="header">' +
         '<h1>' + T('title') + '</h1>' +
         (username ? '<span class="user-badge">@' + esc(username) + '</span>' : '') +
         '<button type="button" class="lang-btn" data-action="toggle-lang" aria-label="' + esc(T('switch_lang')) + '">' +
         (lang === 'it' ? '🇮🇹' : '🇬🇧') +
-        '</button></header>';
+        '</button></header>' + tabsHtml;
     }
 
     function renderLoading() {
       setRoot(
-        buildHeader() +
+        buildHeader(window._lastRes) +
         '<div class="skeleton-wrap">' +
           '<div class="skeleton-box" style="height:42px"></div>' +
           '<div class="skeleton-grid">' +
@@ -873,14 +702,94 @@
 
     function renderError(title, desc, showRetry) {
       setRoot(
-        buildHeader() +
+        buildHeader(window._lastRes) +
         '<div class="state">' +
           '<div class="state-icon">📡</div>' +
           '<div class="state-title">' + esc(title) + '</div>' +
           (desc ? '<div class="state-desc">' + esc(desc) + '</div>' : '') +
-          (showRetry ? '<button type="button" class="retry-btn" data-action="retry">' + T('retry') + '</button>' : '') +
+          (showRetry ? '<button type="button" class="btn-primary" style="margin-top:8px" data-action="retry">' + T('retry') + '</button>' : '') +
         '</div>'
       );
+    }
+
+    function buildSelfAddCard(alwaysExpanded) {
+      if (!alwaysExpanded && !showAddBox) return '';
+      return '<div class="card"><div class="card-pad">' +
+        '<div style="font-size:13px;font-weight:700;">' + T('add_account_title') + '</div>' +
+        '<div style="font-size:12px;color:var(--muted);margin-top:4px;line-height:1.4;">' + T('add_account_hint') + '</div>' +
+        '<div class="inline-form">' +
+          '<input type="text" id="selfAddTagInput" class="text-input" placeholder="' + esc(T('tag_placeholder')) + '" value="' + esc(addTagDraft) + '" autocapitalize="characters" autocomplete="off">' +
+          '<button type="button" class="btn-primary" data-action="submit-self-add"' + (isBusyAction ? ' disabled' : '') + '>' + (isBusyAction ? T('adding') : T('add_submit')) + '</button>' +
+        '</div>' +
+      '</div></div>';
+    }
+
+    function renderRegisterTab(res) {
+      if (!res.isAdmin && !res.isOwner) {
+        return '<div class="state"><div class="state-icon">⛔</div><div class="state-title">' + T('reg_forbidden') + '</div></div>';
+      }
+
+      var parsedCount = regTagsDraft.trim() ? regTagsDraft.trim().split(/[\s,;]+/).filter(Boolean).length : 0;
+      var resultsHtml = '';
+      if (regResults.length > 0) {
+        resultsHtml = '<div class="result-list">' + regResults.map(function (r) {
+          return '<div class="result-item ' + (r.ok ? 'is-ok' : 'is-err') + '">' +
+            '<span>' + (r.ok ? '✅ ' + esc(r.playerName) + ' (TH' + esc(r.thLevel) + ')' : '❌ ' + esc(r.error)) + '</span>' +
+            '<code>' + esc(r.tag) + '</code>' +
+          '</div>';
+        }).join('') + '</div>';
+      }
+
+      return '<div class="section">' +
+        '<div class="card"><div class="card-pad">' +
+          '<div style="font-size:15px;font-weight:700;">' + T('reg_title') + '</div>' +
+          '<div style="font-size:12px;color:var(--muted);margin-top:4px;line-height:1.45;">' + T('reg_desc') + '</div>' +
+          '<label class="field-label">' +
+            '<span class="field-label-txt">' + T('reg_user_lbl') + '</span>' +
+            '<input type="text" id="regUserInput" class="text-input" placeholder="' + esc(T('reg_user_ph')) + '" value="' + esc(regUserDraft) + '" autocapitalize="none" autocomplete="off">' +
+          '</label>' +
+          '<label class="field-label">' +
+            '<span class="field-label-txt">' + T('reg_tags_lbl') + ' (' + parsedCount + ')</span>' +
+            '<textarea id="regTagsInput" class="text-area" placeholder="' + esc(T('reg_tags_ph')) + '">' + esc(regTagsDraft) + '</textarea>' +
+          '</label>' +
+          '<button type="button" class="btn-primary btn-full" data-action="submit-admin-reg"' + (isBusyAction ? ' disabled' : '') + '>' +
+            (isBusyAction ? T('reg_submitting') : T('reg_submit')) +
+          '</button>' +
+          resultsHtml +
+        '</div></div>' +
+      '</div>';
+    }
+
+    function renderOwnerTab(res) {
+      if (!res.isOwner) return '';
+      var resetControls = confirmResetPending
+        ? '<div style="display:flex;gap:8px;margin-top:10px;">' +
+            '<button type="button" class="btn-secondary" style="flex:1" data-action="cancel-reset"' + (isBusyAction ? ' disabled' : '') + '>' + T('owner_cancel') + '</button>' +
+            '<button type="button" class="btn-danger" style="flex:1" data-action="confirm-reset"' + (isBusyAction ? ' disabled' : '') + '>' + T('owner_reset_confirm') + '</button>' +
+          '</div>'
+        : '<button type="button" class="btn-danger-outline btn-full" data-action="ask-reset"' + (isBusyAction ? ' disabled' : '') + '>' + T('owner_reset_btn') + '</button>';
+
+      return '<div class="section">' +
+        '<div class="card"><div class="card-pad">' +
+          '<div style="font-size:15px;font-weight:700;">' + T('owner_title') + '</div>' +
+          '<div style="margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--bg);border:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;font-size:13px;">' +
+            '<span style="color:var(--muted);">' + T('owner_rows_lbl') + '</span>' +
+            '<strong style="font-variant-numeric:tabular-nums;">' + esc(res.totalCwlRows !== undefined ? res.totalCwlRows : 0) + '</strong>' +
+          '</div>' +
+          '<label class="field-label">' +
+            '<span class="field-label-txt">' + T('owner_deadline_lbl') + '</span>' +
+            '<input type="datetime-local" id="ownerDeadlineInput" class="text-input" value="' + esc(ownerDeadlineDraft) + '">' +
+          '</label>' +
+          '<button type="button" class="btn-primary btn-full" data-action="owner-save-deadline"' + (isBusyAction ? ' disabled' : '') + '>' +
+            T('owner_save_deadline') +
+          '</button>' +
+        '</div></div>' +
+        '<div class="card"><div class="card-pad">' +
+          '<div style="font-size:14px;font-weight:700;color:var(--danger);">' + T('owner_reset_title') + '</div>' +
+          '<div style="font-size:12px;color:var(--muted);margin-top:4px;line-height:1.45;">' + T('owner_reset_desc') + '</div>' +
+          resetControls +
+        '</div></div>' +
+      '</div>';
     }
 
     function render(res) {
@@ -890,25 +799,39 @@
       var extClans = res.availableExtClans || [];
       var deadline = res.deadline || '';
 
-      var headerHtml = buildHeader();
+      var headerHtml = buildHeader(res);
       var bannerHtml = isClosed
         ? '<div class="closed-banner">🔒 <span><strong>' + T('closed_banner') + '</strong> ' + esc(deadline) + '</span></div>'
         : '';
+
+      if (activeTab === 'register') {
+        syncClosingConfirmation();
+        setRoot(headerHtml + renderRegisterTab(res));
+        return;
+      }
+
+      if (activeTab === 'owner' && res.isOwner) {
+        syncClosingConfirmation();
+        setRoot(headerHtml + renderOwnerTab(res));
+        return;
+      }
 
       if (clans.length === 0) {
         syncClosingConfirmation();
         setRoot(
           headerHtml + bannerHtml +
-          '<div class="state">' +
-            '<div class="state-icon">👤</div>' +
-            '<div class="state-title">' + T('no_accounts') + '</div>' +
-            '<div class="state-desc">' + T('no_accounts_desc') + '</div>' +
+          '<div class="section" style="padding-top:20px;">' +
+            '<div style="text-align:center;margin-bottom:14px;">' +
+              '<div class="state-icon">👤</div>' +
+              '<div class="state-title" style="margin-top:6px;">' + T('no_accounts') + '</div>' +
+              '<div class="state-desc" style="margin:6px auto 0;">' + T('no_accounts_desc') + '</div>' +
+            '</div>' +
+            buildSelfAddCard(true) +
           '</div>'
         );
         return;
       }
 
-      // Summary totals from current draftChoices
       var totalAccounts = 0;
       var noCount = 0;
       clans.forEach(function (c) {
@@ -935,17 +858,24 @@
           '<div class="summary-tile"><div class="summary-val">' + totalAccounts + '</div><div class="summary-lbl">👥 ' + T('total') + '</div></div>' +
         '</div>';
 
-      var body = noticeHtml + summaryHtml + '<div class="section"><div class="section-label">' + T('your_accounts') + '</div>';
+      var body = noticeHtml + summaryHtml + '<div class="section">' +
+        '<div class="section-head">' +
+          '<div class="section-label">' + T('your_accounts') + '</div>' +
+          '<button type="button" class="btn-secondary btn-sm" data-action="toggle-add">' + (showAddBox ? '✕' : T('add_account_btn')) + '</button>' +
+        '</div>' +
+        buildSelfAddCard(false);
 
       clans.forEach(function (clan) {
         var isUnknown = clan.clanTag === 'UNKNOWN';
         var title = isUnknown ? T('external_title') : esc(clan.emoji || '🛡️') + ' ' + esc(clan.clanName);
         var accs = clan.accounts || [];
+        var countPill = !isUnknown
+          ? '<span class="signup-pill">🏹 ' + esc(clan.signupCount || 0) + ' ' + T('signed_up_short') + '</span>'
+          : '<span class="signup-pill">👥 ' + accs.length + '</span>';
 
         body += '<section class="clan-block">' +
-          '<div class="clan-header"><span>' + title + '</span><span class="clan-count">' + accs.length + '</span></div>';
+          '<div class="clan-header"><span>' + title + '</span>' + countPill + '</div>';
 
-        // 1-tap bulk set row for multi-account clans when registration is open
         if (!isUnknown && !isClosed && accs.length > 1) {
           var clanOpts = (clan.options && clan.options.length) ? clan.options : DEFAULT_OPTIONS;
           var bulkBtns = clanOpts.slice(0, 3).map(function (opt) {
@@ -966,12 +896,12 @@
             options = currentExt.options || DEFAULT_OPTIONS;
             var optsHtml = extClans.map(function (ec) {
               return '<option value="' + esc(ec.clanTag) + '"' + (ec.clanTag === currentExt.clanTag ? ' selected' : '') + '>' +
-                esc((ec.emoji || '🛡️') + ' ' + ec.clanName) + '</option>';
+                esc((ec.emoji || '🛡️') + ' ' + ec.clanName + ' (' + (ec.signupCount || 0) + ')') + '</option>';
             }).join('');
 
             extSelector =
-              '<label class="ext-label">' +
-                '<span class="ext-label-txt">' + T('target_clan') + '</span>' +
+              '<label class="field-label">' +
+                '<span class="field-label-txt">' + T('target_clan') + '</span>' +
                 '<select class="ext-clan-select" data-action="ext-clan" data-tag="' + esc(p.tag) + '"' + (isClosed ? ' disabled' : '') + '>' +
                   optsHtml +
                 '</select>' +
@@ -1042,7 +972,6 @@
 
     function save() {
       if (isClosed || isSaving || getDirtyCount() === 0) return;
-
       isSaving = true;
       render(window._lastRes);
 
@@ -1051,19 +980,16 @@
       fetch(url)
         .then(function (r) { return r.json(); })
         .then(function (res) {
+          isSaving = false;
           if (res.ok) {
             Object.keys(draftChoices).forEach(function (tag) {
-              baselineChoices[tag] = {
-                choice: draftChoices[tag].choice,
-                targetClan: draftChoices[tag].targetClan
-              };
+              baselineChoices[tag] = { choice: draftChoices[tag].choice, targetClan: draftChoices[tag].targetClan };
             });
-            isSaving = false;
-            render(window._lastRes);
-            toast(T('saved'), 'ok');
-            if (tg && tg.HapticFeedback) tg.HapticFeedback.notificationOccurred('success');
+            loadAccounts(false, function () {
+              toast(T('saved'), 'ok');
+              if (tg && tg.HapticFeedback) tg.HapticFeedback.notificationOccurred('success');
+            });
           } else {
-            isSaving = false;
             if (res.error && res.error.toLowerCase().indexOf('closed') > -1) {
               window._lastRes.isClosed = true;
             }
@@ -1079,8 +1005,132 @@
         });
     }
 
-    function loadAccounts() {
-      renderLoading();
+    function submitSelfAdd() {
+      var input = document.getElementById('selfAddTagInput');
+      addTagDraft = input ? input.value.trim() : addTagDraft;
+      if (!addTagDraft || isBusyAction) return;
+
+      isBusyAction = true;
+      render(window._lastRes);
+
+      fetch(GAS_URL + '?action=addAccount&initData=' + encodeURIComponent(initData) + '&tag=' + encodeURIComponent(addTagDraft))
+        .then(function (r) { return r.json(); })
+        .then(function (res) {
+          isBusyAction = false;
+          if (res.ok) {
+            addTagDraft = '';
+            showAddBox = false;
+            if (tg && tg.HapticFeedback) tg.HapticFeedback.notificationOccurred('success');
+            loadAccounts(true, function () { toast(T('added_ok'), 'ok'); });
+          } else {
+            render(window._lastRes);
+            toast(res.error || T('save_failed'), 'err');
+          }
+        })
+        .catch(function (e) {
+          isBusyAction = false;
+          render(window._lastRes);
+          toast(T('network_error') + ': ' + e.message, 'err');
+        });
+    }
+
+    function submitAdminReg() {
+      var uEl = document.getElementById('regUserInput');
+      var tEl = document.getElementById('regTagsInput');
+      regUserDraft = uEl ? uEl.value.trim() : regUserDraft;
+      regTagsDraft = tEl ? tEl.value : regTagsDraft;
+      if (!regUserDraft || !regTagsDraft.trim() || isBusyAction) return;
+
+      isBusyAction = true;
+      render(window._lastRes);
+
+      var url = GAS_URL + '?action=adminRegisterPlayers&initData=' + encodeURIComponent(initData) +
+        '&targetUsername=' + encodeURIComponent(regUserDraft) +
+        '&tags=' + encodeURIComponent(regTagsDraft);
+
+      fetch(url)
+        .then(function (r) { return r.json(); })
+        .then(function (res) {
+          isBusyAction = false;
+          if (res.ok) {
+            regResults = res.results || [];
+            if (regResults.every(function (x) { return x.ok; })) regTagsDraft = '';
+            if (tg && tg.HapticFeedback) tg.HapticFeedback.notificationOccurred('success');
+            loadAccounts(true);
+          } else {
+            render(window._lastRes);
+            toast(res.error || T('save_failed'), 'err');
+          }
+        })
+        .catch(function (e) {
+          isBusyAction = false;
+          render(window._lastRes);
+          toast(T('network_error') + ': ' + e.message, 'err');
+        });
+    }
+
+    function ownerSaveDeadline() {
+      var dEl = document.getElementById('ownerDeadlineInput');
+      ownerDeadlineDraft = dEl ? dEl.value : ownerDeadlineDraft;
+      if (!ownerDeadlineDraft || isBusyAction) return;
+
+      isBusyAction = true;
+      render(window._lastRes);
+
+      fetch(GAS_URL + '?action=ownerSetDeadline&initData=' + encodeURIComponent(initData) + '&newDeadline=' + encodeURIComponent(ownerDeadlineDraft))
+        .then(function (r) { return r.json(); })
+        .then(function (res) {
+          isBusyAction = false;
+          if (res.ok && window._lastRes) {
+            window._lastRes.deadline = res.deadline;
+            window._lastRes.deadlineIso = res.deadlineIso;
+            window._lastRes.isClosed = res.isClosed;
+            toast(T('owner_deadline_ok'), 'ok');
+          } else {
+            toast(res.error || T('save_failed'), 'err');
+          }
+          render(window._lastRes);
+        })
+        .catch(function (e) {
+          isBusyAction = false;
+          render(window._lastRes);
+          toast(T('network_error') + ': ' + e.message, 'err');
+        });
+    }
+
+    function ownerConfirmReset() {
+      if (isBusyAction) return;
+      var dEl = document.getElementById('ownerDeadlineInput');
+      ownerDeadlineDraft = dEl ? dEl.value : ownerDeadlineDraft;
+
+      isBusyAction = true;
+      confirmResetPending = false;
+      render(window._lastRes);
+
+      var url = GAS_URL + '?action=ownerResetCwl&initData=' + encodeURIComponent(initData) +
+        (ownerDeadlineDraft ? '&newDeadline=' + encodeURIComponent(ownerDeadlineDraft) : '');
+
+      fetch(url)
+        .then(function (r) { return r.json(); })
+        .then(function (res) {
+          isBusyAction = false;
+          if (res.ok) {
+            if (tg && tg.HapticFeedback) tg.HapticFeedback.notificationOccurred('success');
+            loadAccounts(false, function () { toast(T('owner_reset_ok', res.clearedRows), 'ok'); });
+          } else {
+            render(window._lastRes);
+            toast(res.error || T('save_failed'), 'err');
+          }
+        })
+        .catch(function (e) {
+          isBusyAction = false;
+          render(window._lastRes);
+          toast(T('network_error') + ': ' + e.message, 'err');
+        });
+    }
+
+    function loadAccounts(preserveDrafts, onAfterRender) {
+      if (!window._lastRes) renderLoading();
 
       if (!initData) {
         renderError(T('not_telegram'), '', false);
@@ -1095,8 +1145,9 @@
             return;
           }
           window._lastRes = res;
-          initChoicesFromResponse(res);
+          initChoicesFromResponse(res, Boolean(preserveDrafts));
           render(res);
+          if (typeof onAfterRender === 'function') onAfterRender(res);
         })
         .catch(function (e) {
           renderError(T('network_error'), e.message || T('network_error_desc'), true);
@@ -1104,7 +1155,15 @@
     }
 
     // Delegated UI events
-    document.getElementById('root').addEventListener('click', function (e) {
+    var rootEl = document.getElementById('root');
+    rootEl.addEventListener('input', function (e) {
+      if (e.target.id === 'selfAddTagInput') addTagDraft = e.target.value;
+      if (e.target.id === 'regUserInput') regUserDraft = e.target.value;
+      if (e.target.id === 'regTagsInput') regTagsDraft = e.target.value;
+      if (e.target.id === 'ownerDeadlineInput') ownerDeadlineDraft = e.target.value;
+    });
+
+    rootEl.addEventListener('click', function (e) {
       var btn = e.target.closest('button[data-action]');
       if (!btn) return;
       var action = btn.getAttribute('data-action');
@@ -1113,19 +1172,29 @@
         lang = lang === 'it' ? 'en' : 'it';
         if (tg && tg.HapticFeedback) tg.HapticFeedback.selectionChanged();
         if (window._lastRes) render(window._lastRes);
-        else loadAccounts();
+        else loadAccounts(false);
         return;
       }
-
-      if (action === 'retry') {
-        loadAccounts();
+      if (action === 'tab') {
+        activeTab = btn.getAttribute('data-tab') || 'cwl';
+        confirmResetPending = false;
+        if (tg && tg.HapticFeedback) tg.HapticFeedback.selectionChanged();
+        if (window._lastRes) render(window._lastRes);
         return;
       }
-
-      if (action === 'save') {
-        save();
+      if (action === 'toggle-add') {
+        showAddBox = !showAddBox;
+        render(window._lastRes);
         return;
       }
+      if (action === 'submit-self-add') { submitSelfAdd(); return; }
+      if (action === 'submit-admin-reg') { submitAdminReg(); return; }
+      if (action === 'owner-save-deadline') { ownerSaveDeadline(); return; }
+      if (action === 'ask-reset') { confirmResetPending = true; render(window._lastRes); return; }
+      if (action === 'cancel-reset') { confirmResetPending = false; render(window._lastRes); return; }
+      if (action === 'confirm-reset') { ownerConfirmReset(); return; }
+      if (action === 'retry') { window._lastRes = null; loadAccounts(false); return; }
+      if (action === 'save') { save(); return; }
 
       if (isClosed) return;
 
@@ -1154,7 +1223,7 @@
       }
     });
 
-    document.getElementById('root').addEventListener('change', function (e) {
+    rootEl.addEventListener('change', function (e) {
       var sel = e.target.closest('select[data-action="ext-clan"]');
       if (!sel || isClosed) return;
       var tag = sel.getAttribute('data-tag');
@@ -1172,7 +1241,7 @@
       render(window._lastRes);
     });
 
-    loadAccounts();
+    loadAccounts(false);
   </script>
 </body>
 
